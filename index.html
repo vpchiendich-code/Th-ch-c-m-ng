@@ -1969,21 +1969,27 @@
       modal.classList.add('open');
     }
 
-    /* Vẽ chữ căn giữa có khoảng cách chữ (letter-spacing) chuẩn trên mọi trình duyệt kể cả Safari iPadOS */
+    /* Vẽ chữ căn giữa hỗ trợ giãn chữ chính xác, tách hoàn toàn lớp bóng khỏi lớp viền/màu */
     function drawCenteredTrackedText(ctx, text, centerX, y, spacingPx, drawMode = 'fill') {
-      const chars = [...String(text || '').normalize('NFC')];
-      if (!chars.length) return;
+      const str = String(text || '').normalize('NFC');
+      if (!str) return;
+      if (!spacingPx || Math.abs(spacingPx) < 0.05) {
+        const prevAlign = ctx.textAlign;
+        ctx.textAlign = 'center';
+        if (drawMode === 'stroke') ctx.strokeText(str, centerX, y);
+        else ctx.fillText(str, centerX, y);
+        ctx.textAlign = prevAlign;
+        return;
+      }
+      const chars = [...str];
       const widths = chars.map(ch => ctx.measureText(ch).width);
       const totalW = widths.reduce((a, b) => a + b, 0) + spacingPx * Math.max(0, chars.length - 1);
       let x = centerX - totalW / 2;
       const prevAlign = ctx.textAlign;
       ctx.textAlign = 'left';
       for (let i = 0; i < chars.length; i++) {
-        if (drawMode === 'stroke') {
-          ctx.strokeText(chars[i], x, y);
-        } else {
-          ctx.fillText(chars[i], x, y);
-        }
+        if (drawMode === 'stroke') ctx.strokeText(chars[i], x, y);
+        else ctx.fillText(chars[i], x, y);
         x += widths[i] + spacingPx;
       }
       ctx.textAlign = prevAlign;
@@ -2006,107 +2012,210 @@
       }, 1500);
     }
 
+    /* Lấy tọa độ Y chính xác của phần tử chữ từ DOM đang hiển thị (quy đổi về hệ 1920x1080) */
+    function getStageRectIn1080(elId, fallbackRect) {
+      const stage = document.getElementById('stageViewport');
+      const el = document.getElementById(elId);
+      if (!stage || !el) return fallbackRect;
+      const sr = stage.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      if (!sr.width || !er.width || !er.height) return fallbackRect;
+      const inv = 1920 / sr.width;
+      return {
+        left: (er.left - sr.left) * inv,
+        top: (er.top - sr.top) * inv,
+        width: er.width * inv,
+        height: er.height * inv,
+        bottom: (er.bottom - sr.top) * inv
+      };
+    }
+
+    function renderCardToCanvas(scaleFactor) {
+      const c = document.createElement('canvas');
+      c.width = Math.round(1920 * scaleFactor);
+      c.height = Math.round(1080 * scaleFactor);
+      const ctx = c.getContext('2d');
+      ctx.scale(scaleFactor, scaleFactor);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      const bg = document.getElementById('stageBgImg');
+      const port = document.getElementById('stagePortrait');
+      const goat = document.getElementById('stageGoat');
+
+      if (bg && bg.complete && bg.naturalWidth) {
+        ctx.drawImage(bg, 0, 0, 1920, 1080);
+      } else {
+        ctx.fillStyle = '#9f0b11';
+        ctx.fillRect(0, 0, 1920, 1080);
+      }
+
+      const cx = 208 + 1101 / 2;
+
+      /* Lấy tọa độ trực tiếp từ bản Web đang hiển thị để PNG khớp 1:1 từng pixel */
+      const titleRect = getStageRectIn1080('txtTitleFill', { top: 252, bottom: 338, height: 86 });
+      const nameRect  = getStageRectIn1080('txtName',      { top: 372, bottom: 433, height: 61 });
+      const bodyRect  = getStageRectIn1080('txtBody',      { left: 252, top: 444, width: 1010 });
+      const wishRect  = getStageRectIn1080('txtWish',      { top: 678, bottom: 712, height: 34 });
+
+      /* -------------------------------------------------------------------
+         1. THƯ CHÚC MỪNG — Render 3 lớp độc lập ở 4K (3840x2160)
+            Lớp 1: Bóng mềm cực gọn | Lớp 2: Viền #FDF7D2 sắc nét không loè
+            Lớp 3: Gradient #FFDE59 -> #FF914D khớp đúng chiều cao thân chữ
+         ------------------------------------------------------------------- */
+      ctx.save();
+      ctx.font = '800 74px "UTM Kabel KT", "Paytone One", "Baloo 2", sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.miterLimit = 2;
+      const titleCenterY = titleRect.top + titleRect.height / 2;
+      const titleSpacing = 74 * 0.04; // Khớp chính xác CSS letter-spacing: 0.04em
+
+      // Đo biên thực của nét chữ để đặt gradient chuẩn xác từ đỉnh đến đáy chữ
+      const tm = ctx.measureText(LETTER_CONTENT.title);
+      const tAsc = (tm.actualBoundingBoxAscent && tm.actualBoundingBoxAscent > 10) ? tm.actualBoundingBoxAscent : 34;
+      const tDes = (tm.actualBoundingBoxDescent && tm.actualBoundingBoxDescent > 10) ? tm.actualBoundingBoxDescent : 34;
+
+      // Lớp 1: Bóng nhẹ phía sau toàn chữ (tách riêng nên không bao giờ đè bẩn lên chữ kế bên)
+      ctx.lineWidth = 8.4;
+      ctx.strokeStyle = 'rgba(72, 0, 0, 0.34)';
+      ctx.shadowColor = 'rgba(72, 0, 0, 0.34)';
+      ctx.shadowBlur = 3.5 * scaleFactor;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 2.5 * scaleFactor;
+      drawCenteredTrackedText(ctx, LETTER_CONTENT.title, cx, titleCenterY, titleSpacing, 'stroke');
+
+      // Lớp 2: Viền ngoài #FDF7D2 hoàn toàn KHÔNG shadow -> sắc như vector trên web
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.lineWidth = 8.4;
+      ctx.strokeStyle = '#FDF7D2';
+      drawCenteredTrackedText(ctx, LETTER_CONTENT.title, cx, titleCenterY, titleSpacing, 'stroke');
+
+      // Lớp 3: Phủ gradient trên -> dưới #FFDE59 -> #FF914D
+      const gTitle = ctx.createLinearGradient(0, titleCenterY - tAsc, 0, titleCenterY + tDes);
+      gTitle.addColorStop(0, '#FFDE59');
+      gTitle.addColorStop(1, '#FF914D');
+      ctx.fillStyle = gTitle;
+      drawCenteredTrackedText(ctx, LETTER_CONTENT.title, cx, titleCenterY, titleSpacing, 'fill');
+      ctx.restore();
+
+      /* -------------------------------------------------------------------
+         2. HỌ VÀ TÊN (UTM Aristote) — Vẽ liền nét chữ viết tay, tách bóng & chữ
+         ------------------------------------------------------------------- */
+      const nameStr = STATE.recipientName || APPROVED_RECIPIENTS[0];
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '400 50px "UTM Aristote", "Charm", "Dancing Script", cursive';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '1.5px';
+      const nameCenterY = nameRect.top + nameRect.height / 2;
+
+      // Lớp 1: Bóng gọn không loè
+      ctx.fillStyle = 'rgba(68, 0, 0, 0.38)';
+      ctx.shadowColor = 'rgba(68, 0, 0, 0.38)';
+      ctx.shadowBlur = 3.0 * scaleFactor;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 2.0 * scaleFactor;
+      ctx.fillText(nameStr, cx, nameCenterY);
+
+      // Lớp 2: Chữ chính sắc nét tuyệt đối
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      const gName = ctx.createRadialGradient(cx, nameCenterY, 16, cx, nameCenterY, 320);
+      gName.addColorStop(0, '#FFF9DB');
+      gName.addColorStop(1, '#FFE591');
+      ctx.fillStyle = gName;
+      ctx.fillText(nameStr, cx, nameCenterY);
+      ctx.restore();
+
+      /* -------------------------------------------------------------------
+         3. NỘI DUNG CHÍNH (SVN-Cookies, justify) — Tách lớp bóng khỏi lớp chữ
+         ------------------------------------------------------------------- */
+      ctx.save();
+      ctx.font = '600 28.5px "SVN-Cookies", "Baloo 2", sans-serif';
+      const bodyTop = Math.round(bodyRect.top || 444);
+
+      // Lớp 1: Bóng gọn nhẹ
+      ctx.fillStyle = 'rgba(68, 0, 0, 0.36)';
+      ctx.shadowColor = 'rgba(68, 0, 0, 0.36)';
+      ctx.shadowBlur = 2.4 * scaleFactor;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 1.6 * scaleFactor;
+      drawJustifiedParagraph(ctx, LETTER_CONTENT.body, 252, bodyTop, 1010, 41.5);
+
+      // Lớp 2: Chữ chính sắc nét không loè
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      const gBody = ctx.createRadialGradient(cx, bodyTop + 96, 30, cx, bodyTop + 96, 480);
+      gBody.addColorStop(0, '#FFF9DB');
+      gBody.addColorStop(1, '#FFE591');
+      ctx.fillStyle = gBody;
+      drawJustifiedParagraph(ctx, LETTER_CONTENT.body, 252, bodyTop, 1010, 41.5);
+      ctx.restore();
+
+      /* -------------------------------------------------------------------
+         4. CÂU CHÚC CUỐI (SVN-Cookie) — Dời sang phải, tách lớp bóng & chữ
+         ------------------------------------------------------------------- */
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '400 26.5px "SVN-Cookie", "Charm", "Dancing Script", cursive';
+      const wishCx = 442 + 820 / 2;
+      const wishCenterY = wishRect.top + wishRect.height / 2;
+
+      // Lớp 1: Bóng gọn nhẹ
+      ctx.fillStyle = 'rgba(68, 0, 0, 0.38)';
+      ctx.shadowColor = 'rgba(68, 0, 0, 0.38)';
+      ctx.shadowBlur = 2.4 * scaleFactor;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 1.6 * scaleFactor;
+      ctx.fillText(LETTER_CONTENT.wish, wishCx, wishCenterY, 816);
+
+      // Lớp 2: Chữ chính sắc nét
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      const gWish = ctx.createRadialGradient(wishCx, wishCenterY, 20, wishCx, wishCenterY, 410);
+      gWish.addColorStop(0, '#FFF9DB');
+      gWish.addColorStop(1, '#FFE591');
+      ctx.fillStyle = gWish;
+      ctx.fillText(LETTER_CONTENT.wish, wishCx, wishCenterY, 816);
+      ctx.restore();
+
+      // Chân dung + cụm XTN 2027
+      if (port && port.complete && port.naturalWidth) {
+        const ph = 870;
+        const pw = Math.round(port.naturalWidth * (ph / port.naturalHeight));
+        ctx.drawImage(port, 1920 - pw - 42, 1080 - ph, pw, ph);
+      }
+      // Linh vật dê (nhỏ gọn, không đụng chữ)
+      if (goat && goat.complete && goat.naturalWidth) {
+        const gh = 376;
+        const gw = Math.round(goat.naturalWidth * (gh / goat.naturalHeight));
+        ctx.drawImage(goat, 12, 1080 - gh - 14, gw, gh);
+      }
+
+      return c;
+    }
+
     function downloadCardPng() {
       try {
-        showToast('Đang xuất ảnh 1920×1080...');
-        const c = document.createElement('canvas');
-        c.width = 1920;
-        c.height = 1080;
-        const ctx = c.getContext('2d');
-
-        const bg = document.getElementById('stageBgImg');
-        const port = document.getElementById('stagePortrait');
-        const goat = document.getElementById('stageGoat');
-
-        if (bg && bg.complete && bg.naturalWidth) {
-          ctx.drawImage(bg, 0, 0, 1920, 1080);
-        } else {
-          ctx.fillStyle = '#9f0b11';
-          ctx.fillRect(0, 0, 1920, 1080);
-        }
-
-        const cx = 208 + 1101 / 2;
-
-        // 1. THƯ CHÚC MỪNG — Nới khoảng cách chữ + đẩy lên thoáng hàng, viền #FDF7D2 + Gradient #FFDE59 -> #FF914D
-        ctx.save();
-        ctx.textBaseline = 'top';
-        ctx.font = '800 74px "UTM Kabel KT", "Paytone One", "Baloo 2", sans-serif';
-        ctx.lineJoin = 'round';
-        ctx.miterLimit = 2;
-        ctx.lineWidth = 7.5;
-        ctx.strokeStyle = '#FDF7D2';
-        ctx.shadowColor = 'rgba(72, 0, 0, 0.45)';
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetY = 3;
-        drawCenteredTrackedText(ctx, LETTER_CONTENT.title, cx, 246, 4.2, 'stroke');
-
-        ctx.shadowColor = 'transparent';
-        const gTitle = ctx.createLinearGradient(0, 246, 0, 336);
-        gTitle.addColorStop(0, '#FFDE59');
-        gTitle.addColorStop(1, '#FF914D');
-        ctx.fillStyle = gTitle;
-        drawCenteredTrackedText(ctx, LETTER_CONTENT.title, cx, 246, 4.2, 'fill');
-        ctx.restore();
-
-        // 2. HỌ VÀ TÊN (UTM Aristote, Title Case) — Nới khoảng cách chữ & cách thoáng với dòng THƯ CHÚC MỪNG
+        showToast('Đang xuất ảnh siêu nét...');
         const nameStr = STATE.recipientName || APPROVED_RECIPIENTS[0];
-        ctx.save();
-        ctx.textBaseline = 'top';
-        ctx.shadowColor = 'rgba(68, 0, 0, 0.55)';
-        ctx.shadowBlur = 7;
-        ctx.shadowOffsetY = 3;
-        ctx.font = '400 50px "UTM Aristote", "Charm", "Dancing Script", cursive';
-        const gName = ctx.createRadialGradient(cx, 406, 16, cx, 406, 330);
-        gName.addColorStop(0, '#FFF9DB');
-        gName.addColorStop(1, '#FFE591');
-        ctx.fillStyle = gName;
-        drawCenteredTrackedText(ctx, nameStr, cx, 384, 2.2, 'fill');
-        ctx.restore();
-
-        // 3. Nội dung chính (SVN-Cookies, justify)
-        ctx.save();
-        ctx.shadowColor = 'rgba(68, 0, 0, 0.52)';
-        ctx.shadowBlur = 5;
-        ctx.shadowOffsetY = 2;
-        ctx.font = '600 28.5px "SVN-Cookies", "Baloo 2", sans-serif';
-        const gBody = ctx.createRadialGradient(cx, 540, 30, cx, 540, 480);
-        gBody.addColorStop(0, '#FFF9DB');
-        gBody.addColorStop(1, '#FFE591');
-        ctx.fillStyle = gBody;
-        drawJustifiedParagraph(ctx, LETTER_CONTENT.body, 252, 444, 1010, 41.5);
-        ctx.restore();
-
-        // 4. Câu chúc cuối (SVN-Cookie, dời sang phải tránh đụng linh vật dê)
-        ctx.save();
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        ctx.shadowColor = 'rgba(68, 0, 0, 0.56)';
-        ctx.shadowBlur = 5;
-        ctx.shadowOffsetY = 2;
-        ctx.font = '400 26.5px "SVN-Cookie", "Charm", "Dancing Script", cursive';
-        const wishCx = 442 + 820 / 2;
-        const gWish = ctx.createRadialGradient(wishCx, 694, 20, wishCx, 694, 410);
-        gWish.addColorStop(0, '#FFF9DB');
-        gWish.addColorStop(1, '#FFE591');
-        ctx.fillStyle = gWish;
-        ctx.fillText(LETTER_CONTENT.wish, wishCx, 678, 816);
-        ctx.restore();
-
-        // Chân dung + cụm XTN 2027
-        if (port && port.complete && port.naturalWidth) {
-          const ph = 870;
-          const pw = Math.round(port.naturalWidth * (ph / port.naturalHeight));
-          ctx.drawImage(port, 1920 - pw - 42, 1080 - ph, pw, ph);
-        }
-        // Linh vật dê (nhỏ gọn, không đụng chữ)
-        if (goat && goat.complete && goat.naturalWidth) {
-          const gh = 376;
-          const gw = Math.round(goat.naturalWidth * (gh / goat.naturalHeight));
-          ctx.drawImage(goat, 12, 1080 - gh - 14, gw, gh);
-        }
-
         const safeName = nameStr.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_');
         const fileName = `Thu_Chuc_Mung_${safeName || 'XTN2027'}.png`;
+
+        // Xuất ở độ phân giải 4K (3840x2160, 2x Retina) để chữ sắc như vector trên web; tự lùi về 1x nếu máy yếu
+        let c;
+        try {
+          c = renderCardToCanvas(2);
+        } catch (memErr) {
+          c = renderCardToCanvas(1);
+        }
 
         const handleBlob = (blob) => {
           if (!blob) {
@@ -2124,12 +2233,11 @@
           }
 
           if (isIOSorIPadOS()) {
-            // Trên iPad / iPhone Safari: mở hộp xem trước để lưu trực tiếp vào Ảnh hoặc tải tệp mượt mà
             openPngSaveModal(LAST_PNG_BLOB_URL, fileName, LAST_PNG_FILE);
-            showToast('✅ Ảnh đã sẵn sàng để lưu!');
+            showToast('✅ Ảnh siêu nét đã sẵn sàng!');
           } else {
             triggerBlobDownload(LAST_PNG_BLOB_URL, fileName);
-            showToast('✅ Đã tải ảnh PNG!');
+            showToast('✅ Đã tải ảnh PNG siêu nét!');
           }
         };
 
