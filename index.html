@@ -588,7 +588,7 @@
     .canva-title-box {
       position: absolute;
       left: calc(var(--u) * 208);
-      top: calc(var(--u) * 260);
+      top: calc(var(--u) * 252);
       width: calc(var(--u) * 1101);
       z-index: 10;
       display: flex;
@@ -599,10 +599,10 @@
       position: relative;
       display: inline-block;
       font-family: 'UTM Kabel KT', 'Paytone One', 'Baloo 2', sans-serif;
-      font-size: calc(var(--u) * 76);
+      font-size: calc(var(--u) * 74);
       font-weight: 800;
       line-height: 1.15;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       white-space: nowrap;
       filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 7) rgba(72, 0, 0, 0.45));
@@ -632,7 +632,7 @@
     .canva-name-box {
       position: absolute;
       left: calc(var(--u) * 208);
-      top: calc(var(--u) * 366);
+      top: calc(var(--u) * 372);
       width: calc(var(--u) * 1101);
       z-index: 10;
       text-align: center;
@@ -644,7 +644,7 @@
       font-size: calc(var(--u) * 50);
       font-weight: 400;
       line-height: 1.22;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       text-transform: none;
       background: radial-gradient(ellipse at center, #FFF9DB 0%, #FFE591 100%);
       -webkit-background-clip: text;
@@ -1012,12 +1012,11 @@
   <!-- Modal lưu ảnh PNG cho iPad / iPhone / Mobile -->
   <div id="pngSaveModal" class="png-modal-backdrop" role="dialog" aria-modal="true">
     <div class="png-modal-card">
-      <div class="png-modal-title">📸 Ảnh Thư Chúc Mừng (1920×1080 PNG)</div>
+      <div class="png-modal-title">ĐỘI HÌNH VĂN PHÒNG CHIẾN DỊCH</div>
       <img id="pngPreviewImg" class="png-modal-preview" alt="Xem trước Thư Chúc Mừng" />
-      <div class="png-modal-hint">Bấm nút bên dưới để tải tệp, hoặc <b>nhấn giữ trực tiếp vào ảnh</b> rồi chọn <b>Lưu vào Ảnh</b>.</div>
+      <div class="png-modal-hint">Bấm <b>Lưu vào Ảnh / Chia sẻ</b> bên dưới, hoặc <b>nhấn giữ trực tiếp vào ảnh</b> rồi chọn <b>Lưu vào Ảnh</b>.</div>
       <div class="png-modal-actions">
-        <button id="btnNativeSharePng" class="pill-btn primary" type="button" style="display:none;">📤 Lưu vào Ảnh / Chia sẻ</button>
-        <a id="pngDirectDownload" class="pill-btn primary" href="#" download="Thu_Chuc_Mung_XTN2027.png">⬇️ Tải tệp PNG</a>
+        <button id="btnNativeSharePng" class="pill-btn primary" type="button">📤 Lưu vào Ảnh / Chia sẻ</button>
         <button id="btnClosePngModal" class="pill-btn" type="button">✕ Đóng</button>
       </div>
     </div>
@@ -1966,17 +1965,28 @@
     function openPngSaveModal(blobUrl, fileName, pngFile) {
       const modal = document.getElementById('pngSaveModal');
       const img = document.getElementById('pngPreviewImg');
-      const dl = document.getElementById('pngDirectDownload');
-      const shareBtn = document.getElementById('btnNativeSharePng');
-
       img.src = blobUrl;
-      dl.href = blobUrl;
-      dl.download = fileName;
-
-      const canShareFile = !!(pngFile && navigator.canShare && navigator.canShare({ files: [pngFile] }));
-      shareBtn.style.display = canShareFile ? 'inline-flex' : 'none';
-      dl.classList.toggle('primary', !canShareFile);
       modal.classList.add('open');
+    }
+
+    /* Vẽ chữ căn giữa có khoảng cách chữ (letter-spacing) chuẩn trên mọi trình duyệt kể cả Safari iPadOS */
+    function drawCenteredTrackedText(ctx, text, centerX, y, spacingPx, drawMode = 'fill') {
+      const chars = [...String(text || '').normalize('NFC')];
+      if (!chars.length) return;
+      const widths = chars.map(ch => ctx.measureText(ch).width);
+      const totalW = widths.reduce((a, b) => a + b, 0) + spacingPx * Math.max(0, chars.length - 1);
+      let x = centerX - totalW / 2;
+      const prevAlign = ctx.textAlign;
+      ctx.textAlign = 'left';
+      for (let i = 0; i < chars.length; i++) {
+        if (drawMode === 'stroke') {
+          ctx.strokeText(chars[i], x, y);
+        } else {
+          ctx.fillText(chars[i], x, y);
+        }
+        x += widths[i] + spacingPx;
+      }
+      ctx.textAlign = prevAlign;
     }
 
     function closePngSaveModal() {
@@ -2017,11 +2027,10 @@
 
         const cx = 208 + 1101 / 2;
 
-        // 1. THƯ CHÚC MỪNG — Viền ngoài #FDF7D2 cỡ 40 + Gradient #FFDE59 -> #FF914D
+        // 1. THƯ CHÚC MỪNG — Nới khoảng cách chữ + đẩy lên thoáng hàng, viền #FDF7D2 + Gradient #FFDE59 -> #FF914D
         ctx.save();
-        ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.font = '800 76px "UTM Kabel KT", "Paytone One", "Baloo 2", sans-serif';
+        ctx.font = '800 74px "UTM Kabel KT", "Paytone One", "Baloo 2", sans-serif';
         ctx.lineJoin = 'round';
         ctx.miterLimit = 2;
         ctx.lineWidth = 7.5;
@@ -2029,30 +2038,29 @@
         ctx.shadowColor = 'rgba(72, 0, 0, 0.45)';
         ctx.shadowBlur = 8;
         ctx.shadowOffsetY = 3;
-        ctx.strokeText(LETTER_CONTENT.title, cx, 266);
+        drawCenteredTrackedText(ctx, LETTER_CONTENT.title, cx, 246, 4.2, 'stroke');
 
         ctx.shadowColor = 'transparent';
-        const gTitle = ctx.createLinearGradient(0, 266, 0, 348);
+        const gTitle = ctx.createLinearGradient(0, 246, 0, 336);
         gTitle.addColorStop(0, '#FFDE59');
         gTitle.addColorStop(1, '#FF914D');
         ctx.fillStyle = gTitle;
-        ctx.fillText(LETTER_CONTENT.title, cx, 266);
+        drawCenteredTrackedText(ctx, LETTER_CONTENT.title, cx, 246, 4.2, 'fill');
         ctx.restore();
 
-        // 2. HỌ VÀ TÊN (UTM Aristote, Title Case)
+        // 2. HỌ VÀ TÊN (UTM Aristote, Title Case) — Nới khoảng cách chữ & cách thoáng với dòng THƯ CHÚC MỪNG
         const nameStr = STATE.recipientName || APPROVED_RECIPIENTS[0];
         ctx.save();
-        ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.shadowColor = 'rgba(68, 0, 0, 0.55)';
         ctx.shadowBlur = 7;
         ctx.shadowOffsetY = 3;
         ctx.font = '400 50px "UTM Aristote", "Charm", "Dancing Script", cursive';
-        const gName = ctx.createRadialGradient(cx, 392, 16, cx, 392, 320);
+        const gName = ctx.createRadialGradient(cx, 406, 16, cx, 406, 330);
         gName.addColorStop(0, '#FFF9DB');
         gName.addColorStop(1, '#FFE591');
         ctx.fillStyle = gName;
-        ctx.fillText(nameStr, cx, 368);
+        drawCenteredTrackedText(ctx, nameStr, cx, 384, 2.2, 'fill');
         ctx.restore();
 
         // 3. Nội dung chính (SVN-Cookies, justify)
@@ -2159,13 +2167,18 @@
       if (e.target.id === 'pngSaveModal') closePngSaveModal();
     });
     document.getElementById('btnNativeSharePng').addEventListener('click', async () => {
-      if (!LAST_PNG_FILE || !navigator.share) return;
-      try {
-        await navigator.share({
-          files: [LAST_PNG_FILE],
-          title: 'Thư Chúc Mừng — Xuân Tình Nguyện 2027'
-        });
-      } catch (e) {}
+      if (LAST_PNG_FILE && navigator.share && (!navigator.canShare || navigator.canShare({ files: [LAST_PNG_FILE] }))) {
+        try {
+          await navigator.share({
+            files: [LAST_PNG_FILE],
+            title: 'ĐỘI HÌNH VĂN PHÒNG CHIẾN DỊCH'
+          });
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+      showToast('Hãy nhấn giữ trực tiếp vào ảnh phía trên rồi chọn Lưu vào Ảnh!');
     });
 
     initFromUrl();
