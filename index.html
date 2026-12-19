@@ -85,6 +85,18 @@
       user-select: none;
     }
 
+    /* Trình phát nhạc nền YouTube ẩn (tự động kích hoạt khi chưa tải assets/music.mp3) */
+    #ytMusicHost {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      width: 2px;
+      height: 2px;
+      opacity: 0.01;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
     /* =====================================================================
        CANVAS HIỆU ỨNG HẠT VÀNG & PHÁO HOA
        ===================================================================== */
@@ -176,7 +188,6 @@
       padding: 24px 20px 44px;
       text-align: center;
     }
-    /* Họa tiết gấm truyền thống tinh tế bằng SVG (100% sắc nét, không dùng bg.png mờ) */
     .ready-pattern {
       position: absolute;
       inset: 0;
@@ -207,7 +218,6 @@
       flex-direction: column;
       align-items: center;
     }
-    /* Cụm 5 logo của web chính thay cho dòng chữ kicker cũ */
     .ready-logos {
       display: block;
       height: clamp(44px, 6.2vw, 62px);
@@ -307,7 +317,6 @@
       opacity: 1;
     }
 
-    /* Nút TÔI ĐÃ SẴN SÀNG căn giữa hoàn hảo tuyệt đối */
     .btn-ready {
       position: relative;
       display: inline-flex;
@@ -321,7 +330,7 @@
       font-size: clamp(15px, 2vw, 18px);
       font-weight: 800;
       letter-spacing: 0.08em;
-      text-indent: 0.08em; /* bù letter-spacing ở ký tự cuối để căn giữa thị giác 100% */
+      text-indent: 0.08em;
       text-align: center;
       text-transform: uppercase;
       color: #520509;
@@ -354,7 +363,7 @@
     }
 
     /* =====================================================================
-       SHOT 2: VIDEO INTRO 10 GIÂY (LUÔN BẬT TIẾNG)
+       SHOT 2: VIDEO INTRO 10 GIÂY (LUÔN PHÁT CÓ TIẾNG, KHÔNG XUNG ĐỘT AUDIO)
        ===================================================================== */
     #shotIntro {
       background: #0d0002;
@@ -549,8 +558,7 @@
     }
 
     /* =====================================================================
-       SHOT 4: THIỆP THƯ CHÚC MỪNG 16:9 NATIVE RETINA (KHÔNG BLUR SCALE)
-       BÁM SÁT TỪNG PIXEL BỐ CỤC CANVA GỐC (1920x1080 -> đơn vị --u)
+       SHOT 4: THIỆP THƯ CHÚC MỪNG 16:9 NATIVE RETINA
        ===================================================================== */
     #shotLetter {
       background: radial-gradient(ellipse at center, #6c080e 0%, #240104 84%);
@@ -565,7 +573,6 @@
       flex-shrink: 0;
     }
 
-    /* Lớp 1: Ảnh nền lossless bg.png render trực tiếp ở độ phân giải Retina gốc */
     .stage-bg {
       position: absolute;
       inset: 0;
@@ -577,8 +584,7 @@
       image-rendering: -webkit-optimize-contrast;
     }
 
-    /* Lớp 2: Vùng chữ chính xác từng tọa độ theo bản Canva gốc */
-    /* 2.1. TIÊU ĐỀ "THƯ CHÚC MỪNG": UTM Kabel KT, #FFDE59 -> #FF914D, VIỀN NGOÀI #FDF7D2 CỠ 40 */
+    /* 2.1. THƯ CHÚC MỪNG: UTM Kabel KT, #FFDE59 -> #FF914D, VIỀN NGOÀI #FDF7D2 CỠ 40 */
     .canva-title-box {
       position: absolute;
       left: calc(var(--u) * 208);
@@ -601,7 +607,6 @@
       white-space: nowrap;
       filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 7) rgba(72, 0, 0, 0.45));
     }
-    /* Lớp dưới tạo viền ngoài #FDF7D2 cỡ 40 (không ăn lẹm vào phần gradient bên trong) */
     .title-stroke-layer {
       color: #FDF7D2;
       -webkit-text-stroke: calc(var(--u) * 7.2) #FDF7D2;
@@ -612,7 +617,6 @@
         0 calc(var(--u) * 1.5) 0 #FDF7D2,
         0 calc(var(--u) * -1.5) 0 #FDF7D2;
     }
-    /* Lớp trên phủ gradient #FFDE59 -> #FF914D từ trên xuống dưới */
     .title-fill-layer {
       position: absolute;
       inset: 0;
@@ -624,7 +628,7 @@
       pointer-events: none;
     }
 
-    /* 2.2. HỌ VÀ TÊN: UTM Aristote (Title Case đúng chuẩn Canva), loang trung tâm #FFF9DB -> #FFE591 */
+    /* 2.2. HỌ VÀ TÊN: UTM Aristote (Title Case) */
     .canva-name-box {
       position: absolute;
       left: calc(var(--u) * 208);
@@ -649,7 +653,7 @@
       color: transparent;
     }
 
-    /* 2.3. NỘI DUNG CHÍNH: SVN-Cookies (căn đều justify, dòng cuối căn trái y hệt Canva!) */
+    /* 2.3. NỘI DUNG CHÍNH: SVN-Cookies (căn đều justify, dòng cuối căn trái) */
     .canva-body-box {
       position: absolute;
       left: calc(var(--u) * 252);
@@ -673,23 +677,26 @@
       color: transparent;
     }
 
-    /* 2.4. CÂU CHÚC CUỐI: SVN-Cookie (viết tay nét mảnh riêng biệt, 1 dòng gọn bên phải chú dê!) */
+    /* 2.4. CÂU CHÚC CUỐI: SVN-Cookie — THU NHỎ ~2 CỠ + TỰ CO NẾU TRÀN, NẰM GỌN TRONG KHUNG */
     .canva-wish-box {
       position: absolute;
-      left: calc(var(--u) * 376);
-      top: calc(var(--u) * 680);
-      width: calc(var(--u) * 886);
+      left: calc(var(--u) * 356);
+      top: calc(var(--u) * 684);
+      width: calc(var(--u) * 906);
       z-index: 10;
-      text-align: left;
+      text-align: center;
+      overflow: visible;
       filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 5) rgba(68, 0, 0, 0.56));
     }
     .letter-wish {
       display: inline-block;
+      max-width: 100%;
       font-family: 'SVN-Cookie', 'Charm', 'Dancing Script', cursive;
-      font-size: calc(var(--u) * 32.5);
+      font-size: calc(var(--u) * 27.5);
       font-weight: 400;
       line-height: 1.25;
       white-space: nowrap;
+      transform-origin: center center;
       background: radial-gradient(ellipse at center, #FFF9DB 0%, #FFE591 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -697,7 +704,6 @@
       color: transparent;
     }
 
-    /* Con trỏ gõ chữ lấp lánh */
     .typing-caret {
       display: inline-block;
       width: calc(var(--u) * 3);
@@ -714,7 +720,7 @@
       51%, 100% { opacity: 0; }
     }
 
-    /* Lớp 3: Chân dung + Cụm XTN VPCD 2027 bên phải (đúng vị trí Canva) */
+    /* Lớp 3: Chân dung + Cụm XTN VPCD 2027 bên phải */
     .stage-portrait {
       position: absolute;
       right: calc(var(--u) * 42);
@@ -734,18 +740,17 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Lớp 4: Linh vật dê cầm loa góc dưới trái (đúng vị trí Canva) */
+    /* Lớp 4: Linh vật dê MỚI góc dưới trái (đã có sẵn bóng đỏ mềm tự nhiên trong file PNG) */
     .stage-goat {
       position: absolute;
-      left: calc(var(--u) * 14);
-      bottom: calc(var(--u) * 24);
-      height: calc(var(--u) * 432);
+      left: calc(var(--u) * 8);
+      bottom: calc(var(--u) * 16);
+      height: calc(var(--u) * 448);
       width: auto;
       z-index: 15;
       pointer-events: none;
       opacity: 0;
       transform: translate(calc(var(--u) * -48), calc(var(--u) * 42)) scale(0.76) rotate(-8deg);
-      filter: drop-shadow(0 calc(var(--u) * 10) calc(var(--u) * 16) rgba(105, 8, 12, 0.34));
       image-rendering: -webkit-optimize-contrast;
       transition: opacity 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -836,8 +841,8 @@
   <div id="flashOverlay"></div>
   <div id="toastBar" class="toast-bar"></div>
 
-  <!-- Nhạc nền khi mở Thư Chúc Mừng (luôn bật âm thanh) -->
-  <audio id="bgMusic" src="./assets/music.mp3" loop preload="auto"></audio>
+  <!-- Trình phát nhạc nền YouTube dự phòng (Karaoke Rạng Ngời Văn Hóa Việt Nam - ujK2gptSSv0) -->
+  <div id="ytMusicHost" aria-hidden="true"><div id="ytPlayerMount"></div></div>
 
   <!-- ===================================================================
        SHOT 1: MÀN HÌNH SẴN SÀNG (XÁC THỰC ĐÚNG 6 TÊN BAN CHỈ HUY)
@@ -861,10 +866,12 @@
   </section>
 
   <!-- ===================================================================
-       SHOT 2: VIDEO INTRO 10 GIÂY (LUÔN PHÁT CÓ TIẾNG)
+       SHOT 2: VIDEO INTRO 10 GIÂY (LUÔN PHÁT CÓ TIẾNG, KHÔNG XUNG ĐỘT AUDIO)
        =================================================================== -->
   <section id="shotIntro" class="shot">
-    <video id="introVideo" playsinline webkit-playsinline preload="auto" src="./assets/intro.mp4"></video>
+    <video id="introVideo" playsinline webkit-playsinline preload="auto">
+      <source src="./assets/intro.mp4" type="video/mp4" />
+    </video>
     <div id="fallbackIntro">
       <div class="fb-line-1">ĐẠI HỌC Y DƯỢC THÀNH PHỐ HỒ CHÍ MINH</div>
       <div class="fb-line-2">XUÂN TÌNH NGUYỆN 2027</div>
@@ -907,7 +914,7 @@
     <div id="stageViewport" class="stage-viewport">
       <img id="stageBgImg" class="stage-bg" src="./assets/bg.png" alt="Nền Thư Chúc Mừng" />
 
-      <!-- 1. THƯ CHÚC MỪNG (2 lớp: lớp viền ngoài #FDF7D2 cỡ 40 + lớp gradient #FFDE59 -> #FF914D) -->
+      <!-- 1. THƯ CHÚC MỪNG (viền ngoài #FDF7D2 cỡ 40 + gradient #FFDE59 -> #FF914D) -->
       <div class="canva-title-box">
         <div class="title-layered">
           <span id="txtTitleStroke" class="title-stroke-layer" aria-hidden="true"></span>
@@ -925,15 +932,15 @@
         <div id="txtBody" class="letter-body"></div>
       </div>
 
-      <!-- 4. CÂU CHÚC CUỐI (SVN-Cookie, kiểu chữ viết tay riêng biệt 1 dòng) -->
-      <div class="canva-wish-box">
+      <!-- 4. CÂU CHÚC CUỐI (SVN-Cookie, thu nhỏ ~2 cỡ + tự căn vừa khung) -->
+      <div id="wishBox" class="canva-wish-box">
         <div id="txtWish" class="letter-wish"></div>
       </div>
 
       <!-- Chân dung + cụm XTN VPCD 2027 -->
       <img id="stagePortrait" class="stage-portrait" src="./assets/portrait_xtn.png" alt="Ban Chỉ huy Đội hình Văn phòng Chiến dịch" />
 
-      <!-- Linh vật dê cầm loa -->
+      <!-- Linh vật dê MỚI cầm loa -->
       <img id="stageGoat" class="stage-goat" src="./assets/mascot_goat.png" alt="Linh vật Đội hình Văn phòng Chiến dịch" />
     </div>
 
@@ -947,8 +954,10 @@
 
   <script>
     /* =====================================================================
-       1. DANH SÁCH 6 THÀNH VIÊN CỐ ĐỊNH & NỘI DUNG THƯ
+       1. DANH SÁCH 6 THÀNH VIÊN CỐ ĐỊNH, NỘI DUNG THƯ & NHẠC NỀN YOUTUBE
        ===================================================================== */
+    const YOUTUBE_BGM_ID = 'ujK2gptSSv0'; // Karaoke Rạng Ngời Văn Hóa Việt Nam - Phương Mỹ Chi, DTAP (Beat Gốc)
+
     const APPROVED_RECIPIENTS = [
       'Lê Thanh Hải',
       'Vũ Nhật Tân',
@@ -974,7 +983,6 @@
       fallbackIntroTimer: null
     };
 
-    /* Chuẩn hóa chuỗi tiếng Việt để so khớp chính xác (chấp nhận cả gõ hoa/thường & vị trí dấu ùy/uỳ) */
     function normalizeVN(str) {
       return String(str || '')
         .normalize('NFC')
@@ -1048,8 +1056,21 @@
     }
 
     /* =====================================================================
-       2. CO GIÃN NATIVE RETINA 16:9 (KHÔNG DÙNG TRANSFORM SCALE GÂY MỜ)
+       2. CO GIÃN NATIVE RETINA 16:9 + TỰ ĐỘNG CĂN VỪA DÒNG CHÚC KHÔNG TRÀN KHUNG
        ===================================================================== */
+    function fitWishText() {
+      const box = document.getElementById('wishBox');
+      const el = document.getElementById('txtWish');
+      if (!box || !el) return;
+      el.style.transform = 'scale(1)';
+      const maxW = box.clientWidth;
+      const curW = el.scrollWidth;
+      if (maxW > 0 && curW > maxW) {
+        const ratio = Math.max(0.7, (maxW - 4) / curW);
+        el.style.transform = `scale(${ratio.toFixed(4)})`;
+      }
+    }
+
     function fitStage() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
@@ -1058,16 +1079,23 @@
       root.style.setProperty('--stage-w', `${1920 * scale}px`);
       root.style.setProperty('--stage-h', `${1080 * scale}px`);
       root.style.setProperty('--u', `${scale}px`);
+      requestAnimationFrame(fitWishText);
     }
     window.addEventListener('resize', fitStage);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(fitWishText));
+    }
     fitStage();
 
     /* =====================================================================
-       3. HỆ THỐNG ÂM THANH LUÔN BẬT (WEB AUDIO API + VIDEO AUDIO + MP3)
+       3. HỆ THỐNG ÂM THANH LUÔN BẬT — KHÔNG XUNG ĐỘT VỚI VIDEO INTRO
+       (Ưu tiên assets/music.mp3 giải mã bằng Web Audio API; tự động dự phòng
+        phát nhạc YouTube ujK2gptSSv0 nếu chưa tải music.mp3 lên GitHub)
        ===================================================================== */
     const SoundFX = (() => {
       let ctx = null;
       let droneOsc = null, droneGain = null, droneFilter = null;
+      let mp3Buffer = null, mp3Checked = false, mp3Source = null, mp3Gain = null;
 
       function ensureCtx() {
         if (!ctx) {
@@ -1078,6 +1106,56 @@
           ctx.resume().catch(() => {});
         }
         return ctx;
+      }
+
+      /* Tải ngầm assets/music.mp3 vào bộ đệm Web Audio (không đụng tới HTMLMediaElement của video intro) */
+      async function preloadLocalMp3() {
+        if (mp3Checked) return mp3Buffer;
+        mp3Checked = true;
+        try {
+          const res = await fetch('./assets/music.mp3', { cache: 'default' });
+          if (!res.ok) return null;
+          const arr = await res.arrayBuffer();
+          const c = ensureCtx();
+          if (!c) return null;
+          mp3Buffer = await c.decodeAudioData(arr);
+          return mp3Buffer;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playLocalMp3() {
+        if (!mp3Buffer) return false;
+        const c = ensureCtx();
+        if (!c) return false;
+        stopLocalMp3();
+        try {
+          mp3Source = c.createBufferSource();
+          mp3Source.buffer = mp3Buffer;
+          mp3Source.loop = true;
+          mp3Gain = c.createGain();
+          const now = c.currentTime;
+          mp3Gain.gain.setValueAtTime(0.001, now);
+          mp3Gain.gain.linearRampToValueAtTime(0.72, now + 1.8);
+          mp3Source.connect(mp3Gain);
+          mp3Gain.connect(c.destination);
+          mp3Source.start(now);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function stopLocalMp3() {
+        if (mp3Source) {
+          try { mp3Source.stop(); mp3Source.disconnect(); } catch (e) {}
+          mp3Source = null;
+        }
+        if (mp3Gain) {
+          try { mp3Gain.disconnect(); } catch (e) {}
+          mp3Gain = null;
+        }
       }
 
       function startCountdownDrone(totalSec) {
@@ -1256,44 +1334,99 @@
         src.start(now);
       }
 
-      return { ensureCtx, startCountdownDrone, stopDrone, playCountdownTick, playRevealFanfare, playKeyTick, playFireworkPop };
+      return {
+        ensureCtx, preloadLocalMp3, playLocalMp3, stopLocalMp3,
+        startCountdownDrone, stopDrone, playCountdownTick, playRevealFanfare, playKeyTick, playFireworkPop
+      };
     })();
 
-    function primeBgMusic() {
-      const audio = document.getElementById('bgMusic');
-      if (!audio) return;
-      try {
-        audio.muted = false;
-        audio.volume = 0;
-        const p = audio.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => { audio.pause(); audio.currentTime = 0; }).catch(() => {});
+    /* =====================================================================
+       3B. TRÌNH PHÁT NHẠC YOUTUBE DỰ PHÒNG (CHỈ DÙNG NẾU CHƯA CÓ assets/music.mp3)
+       ===================================================================== */
+    const YTMusic = (() => {
+      let player = null;
+      let ready = false;
+      let pendingPlay = false;
+
+      function initScript() {
+        if (window.YT && window.YT.Player) {
+          createPlayer();
+          return;
         }
-      } catch (e) {}
-    }
-
-    function fadeInBgMusic() {
-      const audio = document.getElementById('bgMusic');
-      if (!audio) return;
-      audio.muted = false;
-      audio.volume = 0;
-      const p = audio.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => {
-          let v = 0;
-          const iv = setInterval(() => {
-            v = Math.min(0.7, v + 0.05);
-            audio.volume = v;
-            if (v >= 0.7) clearInterval(iv);
-          }, 120);
-        }).catch(() => {});
+        window.onYouTubeIframeAPIReady = () => createPlayer();
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        s.async = true;
+        document.head.appendChild(s);
       }
+
+      function createPlayer() {
+        if (player) return;
+        try {
+          player = new YT.Player('ytPlayerMount', {
+            height: '2',
+            width: '2',
+            videoId: YOUTUBE_BGM_ID,
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              loop: 1,
+              playlist: YOUTUBE_BGM_ID,
+              playsinline: 1,
+              rel: 0,
+              modestbranding: 1
+            },
+            events: {
+              onReady: () => {
+                ready = true;
+                if (pendingPlay) {
+                  pendingPlay = false;
+                  start();
+                }
+              }
+            }
+          });
+        } catch (e) {}
+      }
+
+      function start() {
+        if (!ready || !player) {
+          pendingPlay = true;
+          initScript();
+          return;
+        }
+        try {
+          player.unMute();
+          player.setVolume(75);
+          player.seekTo(0, true);
+          player.playVideo();
+        } catch (e) {}
+      }
+
+      function stop() {
+        pendingPlay = false;
+        if (ready && player) {
+          try { player.pauseVideo(); } catch (e) {}
+        }
+      }
+
+      // Tải trước API YouTube ở nền để sẵn sàng khi cần
+      initScript();
+      return { start, stop };
+    })();
+
+    async function startLetterMusic() {
+      const buf = await SoundFX.preloadLocalMp3();
+      if (buf && SoundFX.playLocalMp3()) {
+        return;
+      }
+      // Chưa có file assets/music.mp3 -> phát thẳng nhạc nền từ YouTube (ujK2gptSSv0)
+      YTMusic.start();
     }
 
-    function stopBgMusic() {
-      const audio = document.getElementById('bgMusic');
-      if (!audio) return;
-      try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+    function stopAllMusic() {
+      SoundFX.stopLocalMp3();
+      YTMusic.stop();
     }
 
     /* =====================================================================
@@ -1421,7 +1554,7 @@
     })();
 
     /* =====================================================================
-       5. ĐIỀU PHỐI 4 SHOT
+       5. ĐIỀU PHỐI 4 SHOT (PHÁT VIDEO INTRO ĐỒNG BỘ TRỰC TIẾP TRONG CLICK)
        ===================================================================== */
     function switchShot(id) {
       STATE.activeShot = id;
@@ -1432,20 +1565,17 @@
       document.body.classList.toggle('in-letter', id === 'shotLetter');
     }
 
-    function cancelAllRunning() {
+    function cancelTimersAndLetter() {
       clearInterval(STATE.cdTimer);
       clearTimeout(STATE.fallbackIntroTimer);
       SoundFX.stopDrone();
-      stopBgMusic();
+      stopAllMusic();
       if (STATE.typingAbort) {
         STATE.typingAbort.aborted = true;
         STATE.typingAbort = null;
       }
-      const vid = document.getElementById('introVideo');
-      if (vid) { try { vid.pause(); vid.currentTime = 0; } catch (e) {} }
     }
 
-    /* Xác thực tên + phát đồng bộ video CÓ TIẾNG ngay trong sự kiện click (chuẩn iOS/iPadOS Safari) */
     function startShow() {
       if (!STATE.hasValidUrlName) {
         const raw = document.getElementById('inputRecipientName').value || '';
@@ -1462,10 +1592,11 @@
         STATE.recipientName = matched;
       }
 
-      // Mở khóa âm thanh WebAudio + nhạc nền ngay trong gesture người dùng
+      cancelTimersAndLetter();
+      // Mở khóa WebAudio và tải ngầm music.mp3 (nếu có) — KHÔNG gọi pause/play lên audio khác để tránh xung đột Google/Chrome/Safari
       SoundFX.ensureCtx();
-      primeBgMusic();
-      cancelAllRunning();
+      SoundFX.preloadLocalMp3();
+      // Phát thẳng video intro CÓ TIẾNG ngay trong user gesture!
       playShotIntro();
     }
 
@@ -1478,10 +1609,15 @@
       skipBtn.classList.remove('show');
       fb.classList.remove('show');
       vid.style.display = 'block';
+
+      // Ép mở tiếng tuyệt đối trước và trong khi phát
+      vid.removeAttribute('muted');
       vid.muted = false;
       vid.defaultMuted = false;
       vid.volume = 1.0;
-      vid.currentTime = 0;
+      if (vid.readyState >= 1 && vid.currentTime > 0.05) {
+        try { vid.currentTime = 0; } catch (e) {}
+      }
 
       let finished = false;
       const doneIntro = () => {
@@ -1496,6 +1632,11 @@
       vid.onended = doneIntro;
       skipBtn.onclick = doneIntro;
 
+      vid.onplaying = () => {
+        vid.muted = false;
+        vid.volume = 1.0;
+      };
+
       const useFallbackIntro = () => {
         if (finished) return;
         vid.style.display = 'none';
@@ -1509,6 +1650,8 @@
       const p = vid.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
+          vid.muted = false;
+          vid.volume = 1.0;
           setTimeout(() => { if (!finished) skipBtn.classList.add('show'); }, 1600);
         }).catch(() => {
           useFallbackIntro();
@@ -1605,7 +1748,7 @@
       return true;
     }
 
-    async function typeInto(el, text, speedMs, token, highTick = false) {
+    async function typeInto(el, text, speedMs, token, highTick = false, onStep = null) {
       el.textContent = '';
       const textNode = document.createTextNode('');
       const caret = document.createElement('span');
@@ -1617,6 +1760,7 @@
         if (token.aborted) return false;
         const ch = text[i];
         textNode.nodeValue += ch;
+        if (onStep) onStep();
         if (ch !== ' ' && i % 2 === 0) SoundFX.playKeyTick(highTick);
 
         let delay = speedMs;
@@ -1625,6 +1769,7 @@
         await sleep(delay);
       }
       caret.remove();
+      if (onStep) onStep();
       return true;
     }
 
@@ -1632,7 +1777,7 @@
       switchShot('shotLetter');
       fitStage();
       FX.setMode('celebrate');
-      fadeInBgMusic();
+      startLetterMusic();
 
       const txtTitleStroke = document.getElementById('txtTitleStroke');
       const txtTitleFill = document.getElementById('txtTitleFill');
@@ -1648,6 +1793,7 @@
       txtName.textContent = '';
       txtBody.textContent = '';
       txtWish.textContent = '';
+      txtWish.style.transform = 'scale(1)';
       portrait.classList.remove('in');
       goat.classList.remove('in');
       actions.classList.remove('show');
@@ -1682,15 +1828,16 @@
       if (!await typeInto(txtBody, LETTER_CONTENT.body, 24, token, false)) return;
       await sleep(280);
 
-      // 4. Gõ câu chúc kết (SVN-Cookie, chữ viết tay 1 dòng)
-      if (!await typeInto(txtWish, LETTER_CONTENT.wish, 26, token, true)) return;
+      // 4. Gõ câu chúc kết (SVN-Cookie, thu nhỏ ~2 cỡ + tự căn gọn trong khung)
+      if (!await typeInto(txtWish, LETTER_CONTENT.wish, 26, token, true, fitWishText)) return;
+      fitWishText();
 
       FX.launchCelebrationSalvo();
       actions.classList.add('show');
     }
 
     /* =====================================================================
-       7. LƯU ẢNH KỶ NIỆM 1920x1080 PNG (CHUẨN BỐ CỤC CANVA + VIỀN #FDF7D2)
+       7. LƯU ẢNH KỶ NIỆM 1920x1080 PNG (CHUẨN BỐ CỤC CANVA + LINH VẬT MỚI)
        ===================================================================== */
     function drawJustifiedParagraph(ctx, text, x, startY, maxWidth, lineHeight) {
       const words = text.split(' ');
@@ -1745,7 +1892,7 @@
 
         const cx = 208 + 1101 / 2;
 
-        // 1. THƯ CHÚC MỪNG — Viền ngoài #FDF7D2 cỡ 40 + Gradient trên-dưới #FFDE59 -> #FF914D
+        // 1. THƯ CHÚC MỪNG — Viền ngoài #FDF7D2 cỡ 40 + Gradient #FFDE59 -> #FF914D
         ctx.save();
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
@@ -1767,7 +1914,7 @@
         ctx.fillText(LETTER_CONTENT.title, cx, 266);
         ctx.restore();
 
-        // 2. HỌ VÀ TÊN (UTM Aristote, Title Case, loang trung tâm #FFF9DB -> #FFE591)
+        // 2. HỌ VÀ TÊN (UTM Aristote, Title Case)
         const nameStr = STATE.recipientName || APPROVED_RECIPIENTS[0];
         ctx.save();
         ctx.textAlign = 'center';
@@ -1783,7 +1930,7 @@
         ctx.fillText(nameStr, cx, 368);
         ctx.restore();
 
-        // 3. Nội dung chính (SVN-Cookies, căn đều justify)
+        // 3. Nội dung chính (SVN-Cookies, justify)
         ctx.save();
         ctx.shadowColor = 'rgba(68, 0, 0, 0.52)';
         ctx.shadowBlur = 5;
@@ -1796,19 +1943,20 @@
         drawJustifiedParagraph(ctx, LETTER_CONTENT.body, 252, 444, 1010, 41.5);
         ctx.restore();
 
-        // 4. Câu chúc cuối (SVN-Cookie, chữ viết tay 1 dòng)
+        // 4. Câu chúc cuối (SVN-Cookie, thu nhỏ ~2 cỡ, căn giữa gọn trong khung)
         ctx.save();
-        ctx.textAlign = 'left';
+        ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.shadowColor = 'rgba(68, 0, 0, 0.56)';
         ctx.shadowBlur = 5;
         ctx.shadowOffsetY = 2;
-        ctx.font = '400 32.5px "SVN-Cookie", "Charm", "Dancing Script", cursive';
-        const gWish = ctx.createRadialGradient(818, 698, 20, 818, 698, 430);
+        ctx.font = '400 27.5px "SVN-Cookie", "Charm", "Dancing Script", cursive';
+        const wishCx = 356 + 906 / 2;
+        const gWish = ctx.createRadialGradient(wishCx, 698, 20, wishCx, 698, 430);
         gWish.addColorStop(0, '#FFF9DB');
         gWish.addColorStop(1, '#FFE591');
         ctx.fillStyle = gWish;
-        ctx.fillText(LETTER_CONTENT.wish, 376, 682, 886);
+        ctx.fillText(LETTER_CONTENT.wish, wishCx, 684, 900);
         ctx.restore();
 
         // Chân dung + cụm XTN 2027
@@ -1817,11 +1965,11 @@
           const pw = Math.round(port.naturalWidth * (ph / port.naturalHeight));
           ctx.drawImage(port, 1920 - pw - 42, 1080 - ph, pw, ph);
         }
-        // Linh vật dê
+        // Linh vật dê MỚI
         if (goat && goat.naturalWidth) {
-          const gh = 432;
+          const gh = 448;
           const gw = Math.round(goat.naturalWidth * (gh / goat.naturalHeight));
-          ctx.drawImage(goat, 14, 1080 - gh - 24, gw, gh);
+          ctx.drawImage(goat, 8, 1080 - gh - 16, gw, gh);
         }
 
         const safeName = nameStr.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_');
@@ -1845,7 +1993,8 @@
       if (e.key === 'Enter') startShow();
     });
     document.getElementById('btnReplay').addEventListener('click', () => {
-      cancelAllRunning();
+      cancelTimersAndLetter();
+      SoundFX.ensureCtx();
       playShotIntro();
     });
     document.getElementById('btnDownloadCard').addEventListener('click', downloadCardPng);
