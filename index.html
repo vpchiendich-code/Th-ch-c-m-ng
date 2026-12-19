@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kết quả Ban Chỉ Huy Đội Hình Văn Phòng Chiến Dịch - Xuân tình nguyện 2027</title>
+  <title>Thư Chúc Mừng • Ban Chỉ Huy Đội Hình Văn Phòng Chiến Dịch — XTN 2027</title>
 
   <!-- Google Fonts dự phòng sát nét với từng kiểu chữ (tách riêng Cookies và Cookie) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -799,7 +799,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: background 0.2s, transform 0.15s;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
     }
     .pill-btn:hover {
       background: rgba(145, 12, 20, 0.94);
@@ -809,6 +809,16 @@
       background: linear-gradient(180deg, #FFDE59 0%, #FF914D 100%);
       color: #520509;
       border-color: #FFF9DB;
+    }
+    .pill-btn.qr-accent {
+      background: rgba(98, 8, 16, 0.88);
+      border-color: #FFDE59;
+      color: #FFDE59;
+      box-shadow: 0 0 18px rgba(255, 222, 89, 0.24);
+    }
+    .pill-btn.qr-accent:hover {
+      background: rgba(145, 12, 20, 0.96);
+      box-shadow: 0 0 24px rgba(255, 222, 89, 0.42);
     }
 
     .toast-bar {
@@ -834,7 +844,7 @@
     }
 
     /* =====================================================================
-       MODAL LƯU ẢNH PNG (HỖ TRỢ TẢI & LƯU VÀO ẢNH 100% TRÊN IPAD / IPHONE)
+       MODAL LƯU ẢNH PNG & MODAL QR NHÓM LÀM VIỆC
        ===================================================================== */
     .png-modal-backdrop {
       position: fixed;
@@ -861,9 +871,14 @@
       text-align: center;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
     }
+    .png-modal-card.qr-card {
+      max-width: 420px;
+      padding: 24px 22px;
+    }
     .png-modal-title {
       font-size: 16px;
       font-weight: 800;
+      letter-spacing: 0.04em;
       color: #FFDE59;
       margin-bottom: 12px;
     }
@@ -877,9 +892,20 @@
       -webkit-touch-callout: default;
       user-select: auto;
     }
+    .qr-modal-img {
+      display: block;
+      width: min(72vw, 270px);
+      height: auto;
+      margin: 6px auto 14px;
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      -webkit-touch-callout: default;
+      user-select: auto;
+    }
     .png-modal-hint {
       font-size: 12.5px;
-      color: rgba(255, 249, 219, 0.82);
+      line-height: 1.5;
+      color: rgba(255, 249, 219, 0.84);
       margin-bottom: 14px;
     }
     .png-modal-actions {
@@ -1006,6 +1032,7 @@
     <div id="letterActions" class="letter-actions">
       <button id="btnReplay" class="pill-btn" type="button">🔄 Xem lại từ đầu</button>
       <button id="btnDownloadCard" class="pill-btn primary" type="button">📸 Lưu ảnh (PNG)</button>
+      <button id="btnOpenGroupQr" class="pill-btn qr-accent" type="button">💬 Vào nhóm làm việc (QR)</button>
     </div>
   </section>
 
@@ -1018,6 +1045,19 @@
       <div class="png-modal-actions">
         <button id="btnNativeSharePng" class="pill-btn primary" type="button">📤 Lưu vào Ảnh / Chia sẻ</button>
         <button id="btnClosePngModal" class="pill-btn" type="button">✕ Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal QR tham gia nhóm làm việc Ban Chỉ huy -->
+  <div id="qrGroupModal" class="png-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="png-modal-card qr-card">
+      <div class="png-modal-title">NHÓM LÀM VIỆC BAN CHỈ HUY</div>
+      <img class="qr-modal-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABCIAAAQiCAYAAAB+0VxTAAAkoElEQVR42u3dTZbbRppA0UwdYsBluLbDFVgLdK2A27GWwQEG6kEf149bnSIp8GUgcO/UMgV8AQSod6DU+9sn+v7n79/fAAAAgNT7P/75/mm/d/UbiQ4AAAAwripOvPQ3ER8AAABgf14ZJV7ywQIEAAAA7N8rgsSmHyhAAAAAwHy2DBKbfJAAAQAAAPPbIkh8+dUPECEAAADgGLZoAF8++wAAAACA/fjVFvD+Gb/pv/z2hxUEAACA2revm3zMM39V4+H/4ZcihPAAAAAA4/mFMPFojHjoFz8dIQQIAAAAGN+TQeKRGHH3L3wqQggQAAAAsD9PBIl7Y8Rdv+jhCCFAAAAAwP49GCTuiRE//VczRAgAAAA4qAf/jH9PQzh91sEBAAAAO/DXn/c3+pc2Pnwj4u63IUQIAAAAmNudf/b/WUv48uz/+OiBAAAAADu3QYz48uj/8MwBAAAAAJP4xRjx5dW/MQAAADCZX2gC/ydEPPyvZAAAAAD8wI8aw3NvRHgbAgAAAI7tyTbwXyHirrchRAgAAADg7e2uRvD31vDF1AAAAIDKv0KEtyEAAACAhz34VoQ3IgAAAIDM/SHC2xAAAADAjzzQDL68vfknOwEAAIDX+qs93PdGhLchAAAAgI/c2Q78jAgAAAAgI0QAAAAAGSECAAAAyLz/9AdV+vkQAAAAwL2+ff3wP3sjAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAAJmTEbzWZTkbwgFd15sh7Oi+2Gq9tjqv0Y6HY14/s+4b1uuY+7Pr0Jw9T/E8HYs3IgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAIDMyQj24breDCFwWc7O64DX82jzsV7NfGbdV0ebz6z7KvZDc8b143rmed6IAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADInIziWy3Ke8ryu683iBvOZ9fqZ9Trcar22+pyt5jPr9ew+PeY+7zq0P1t3zNn3+SPyRgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQORkBcK/rehvqeC7Leajz2up4Rluvrc5r1vmMdj3bN1w/7tPj3F++bwB75Y0IAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAIHMyAhjXZTlv8jnX9TblfLY6L3Pe13lttV6zHo/zcn/NtK+Otj+7L475HAS2540IAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAIHMygmO5rjdDOOB6XZaz49mRWeez1XnhvjAfzy/cX+4v2DdvRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAACZkxHsw2U5G4J1f9p1vTkex/Ppx7MV63XM/cf+bD6Ox/6z9/vL93n4N29EAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAAJmTEbzWdb0ZAp/uspwdD64f+7P5THz9bHU89udj3l+Ox/MCat6IAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADInIziWy3Ie6niu6818djRn1491d7/bx7BeR37uuH7wXIZteCMCAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyLx///P37x/+it/+MCVe5rKchzqe63ob6ry2Op5Z1320+cx6Pc86n1nZN445H+tlH3NfWC8YyrevH/5nb0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAmZMRvNZlOQ91PNf15nh2tF5bHc9Wc551PqMZbb1m3Tdmnc+szx3rvq/zsl77Oh7fn3GfUvNGBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJA5GcE+XNebIexozpfl7HiC43F/HfP6mZU521fxHLRersMjXz+ep8fijQgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgczKCY7ksZ0Pg013Xm/simM9W5zXr8WC9nNdx9kPfo/a1z9sPXc/MzxsRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQOZkBPtwWc6bfM51vQ11PKPZaj7WfV9zdl/YD83H/szc++Gsz3f7Kp5frsO98kYEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkDkZwWtd19tQx3NZzlOe12jzmfX6mfV6nnU+9tVjXj+j7fOeO/u6Dmdlztbd/uN7HWPxRgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQORnBPlyW8yafc11vU57XVraaz2jnNdrxjLZe5nzM/dA+b84z7T+jHQ++b5iz69A+z0e8EQEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkTkbwWpflvMnnXNfblMdjvZrj2cpo6z7afMz5mKzXMc/L8bjfHc9xvmfO+r3Odchn8kYEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkDkZwWtd19smn3NZzoa5o/VyXs5rhPt9q/mMNufR9sPRjme0547rx3o5L88d6+46hL/zRgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQORnBa12W8yafc11vQx2P82rOa9breSujzXm0+cy6j422b+D+AvvqmM9331t872Vc3ogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMicjeK3retvkcy7Leajj2cpW5zXaes16/cw6Z/fXvsx6PW91XqPNx3q5T+3zvh/6Pm+9jrwf8mPeiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAy79///P37h7/itz9M6RdclvMmn3Ndb0Mdz1a2Oq/R1mvW+cx6Xzivfd0Xo91f5nPM+XgOYt2P873Fn1Nczzzh29cP/7M3IgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAIDM+/c/f//+4a/47Q9TggddlvNQx3Ndb0Od12jHM9qcZ72eZ50PrkP7qn3V9ez7mOvZfPibb18//M/eiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyJyPgGZflbAgHdF1vhhDcF7PO2b6B69C+an+27kd+XngOwr95IwIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADInIzgtS7Leajjua63Kec863mNdv2Mdl6jrfus6+X+sl7Wy75q3Z3XHq8f+6H90PUzLm9EAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAAJmTEezDdb0ZQuCynKdcr1nPa7T5zHo89lXX4Uxztj+7T2e6T7eaj+eO/dD1Q80bEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEDmZATHclnOhvCB63ozhOD62WrOox2Pdd/XunPM+8K+sa/7y/68r/WadX92v+9rPvaNffBGBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJA5GcE+XJbzUMdzXW9Dnddo8xnNVus16/W81fGMdl/YxzwvsD87L9eP5ztH+x7FPngjAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMicjGAfruttqOO5LOehzmvW4xnNrOc12v1l33BfMP59Mdq6b3Vevm+Yj/kc5/uq5+kx5zwKb0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAmZMRHMtlOW/yOdf1NtR5bXU8W81n1vMabd23Oi/zwX16nPti1nWf9fk1634463zsP54X7i/u5Y0IAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAIHMygte6rrdNPueynA0zmM9o6zXauo92PLOul33DfGa6Dmedz2jX82jz8b3F9WM/xLrzEW9EAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAAJmTETCD63rb5HMuy3nK89rKaPOZdb1GO69Zr2fcp4DnTjkf+w/8mzciAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgMzJCF7rspw3+ZzrehvqeGa11ZxnvQ5Hm/No99es1/NWc551/5n1ep5137Cv+r4B/lzgucPn80YEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkDkZwWtd19uU53VZzlPOeavzcjz7Oq/R7ovR1sv+bB+b6Tr0/Drm9xbPwWPuq7M+B93vzMAbEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEDmZASvdVnOU57Xdb0NNZ+tPmer8xptzrOuu33jmPvGrHPeaj72jWNez7PyXD7m959Z7/fR1sv3DT6TNyIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAzMkI9uG63oY6nstynnLOo53XVuu+1XnNeh1udV6jrdes1yHHvH5mvQ5nPR7PC3PG9wT4iDciAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgMzJCF7rut6GOp7LcjafHc15q8/Zas6jHc+s6z7rvuG89rU/Y382Z3NmzHUf7Xr25wue4Y0IAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAIHMygn24LOehjue63oY6r9GOh32tO8dc91mvn9HOa9Z1n/W5bP/xHPQ90/d5c7avFrwRAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGRORsAzLst5k8+5rrehzmu049lqzqPNZ6vzGu06nPX6Ge283F/HPK9Z19157cusz0HfM495PLPeF7N+b5mNNyIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAzMkIjuW63qY8r8tyNudgPqOd11bHYz7u95muQ1zP9h/3l3X3fHdfMDpvRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAACZkxEcy2U5D3U81/U21OfMatb5bHU9jzaf0e5T1yGuQ/uY7xtzr5f73f0+0/3FPngjAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMicjOC1Lst5yvO6rjfrdcA5bzUf14/5zHR/zbrPW3dz5jjPZfuq+x1q3ogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMicjeK3rejME6/W0y3K2KDuaz1bXj3Xf15xnPR73+zH3H88L+6r7wvXseWpfLXgjAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMicjOC1LsvZEA7out6c147ui1nPa9b5jDbnWdd9q/MabT8c7bxGuy9GO6+tjmfW8/I8tR9ad/bKGxEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABA5mQE+3Bdb4YQuCznKdd91vMabd1nXS/7mP2H8fcN++Ex54z90JzdX3vljQgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgczKCY7ks5ynP67reLK7r8NOvn63Oa7TjGW3d3e/H3OdnfV6Mdl/Men/N+tyxP9sP3afslTciAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgIwQAQAAAGSECAAAACAjRAAAAAAZIQIAAADICBEAAABARogAAAAAMkIEAAAAkBEiAAAAgMzJCGBcl+U85Xld15v5BOe11Zw55nq5v5r1sh/u67njenY8rh/fD9mGNyIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAzMkIYH7X9TbU8VyWs+MJ1st5Nccz63nZD/d1f3nu7Ov+cr8fc71mNetzmdfyRgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQORnBsVzXmyFYL/P5m8tytl6B0ea81fFwzPWy/xxz33D97GvO7i/PQcbljQgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgczKCfbgsZ0PAdfgi1/U25Xy2Oq9Zr8PR1t3x2A/tP+PvY/b5Y+7zsxptn3d/HYs3IgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAICMEAEAAABkhAgAAAAgI0QAAAAAGSECAAAAyAgRAAAAQEaIAAAAADJCBAAAAJARIgAAAIDM+/c/f//+4a/47Q9TAgAAAO7z7euH/9kbEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMgIEQAAAEBGiAAAAAAyQgQAAACQESIAAACAjBABAAAAZIQIAAAAICNEAAAAABkhAgAAAMh8ef/HP98//BXfvpoSAAAA8HM/aQjv//jnuzciAAAAgIwQAQAAAGSECAAAACBzX4jwcyIAAACAj9zZDr68vf3vD4swMQAAAOBV/moP9//VDG9FAAAAAD/yQDPwMyIAAACAzL9CxF1/PcNbEQAAAMB/uqMV/Gdz8EYEAAAAkPmvEOGtCAAAAOBuD74N8fb27BsRYgQAAAAc25Nt4P+ECP+UJwAAALCFHzWG539GhLciAAAA4Jh+oQn8METc/VaEGAEAAADHcmcL+P/awpdH/4dnDwAAAADYuV+MEG9vP/mrGWIEAAAA8Mif/X/WEk6bH9Bvf1gcAAAAmMXGLx/89IdVPvyvaHg7AgAAAObw4J/x72kId0eG73/+/v3hA/Z2BAAAAOzPEy8Z3Psiw0NvOzwVI97eBAkAAADYgyf/lsMjf5vi/dEPfzpGvL0JEgAAADCiX/gxC4/+SIf3Z36TX4oR/0mYAAAAgN5GP9/x4Z8r+fZkiPjLZkECAAAA2I1nAsRfvnzWbwwAAADsz6+2gC+ffQAAAADAPmzRADaNCP6qBgAAAMxny5cQXvI2gyABAAAA+/eKvwXx0r9WIUgAAADA/rzyxzBkP99BlAAAAIBxVT8D8lN/0KQ4AQAAAL3P/Icn/gfL1HM8fg1YcgAAAABJRU5ErkJggg==" alt="Mã QR vào nhóm làm việc Ban Chỉ huy Đội hình Văn phòng Chiến dịch" />
+      <div class="png-modal-hint">Quét mã QR bằng điện thoại hoặc bấm nút bên dưới để tham gia ngay nhóm làm việc trên Messenger.</div>
+      <div class="png-modal-actions">
+        <a class="pill-btn primary" href="https://m.me/j/squ62ZPNgu-SMEaF/?send_source=gc:copy_invite_link_c" target="_blank" rel="noopener noreferrer">💬 Mở nhóm Messenger</a>
+        <button id="btnCloseQrModal" class="pill-btn" type="button">✕ Đóng</button>
       </div>
     </div>
   </div>
@@ -1482,7 +1522,6 @@
         }
       }
 
-      // Tải trước API YouTube ở nền để sẵn sàng khi cần
       initScript();
       return { start, stop };
     })();
@@ -1492,7 +1531,6 @@
       if (buf && SoundFX.playLocalMp3()) {
         return;
       }
-      // Chưa có file assets/music.mp3 -> phát thẳng nhạc nền từ YouTube (ujK2gptSSv0)
       YTMusic.start();
     }
 
@@ -1665,10 +1703,8 @@
       }
 
       cancelTimersAndLetter();
-      // Mở khóa WebAudio và tải ngầm music.mp3 (nếu có) — KHÔNG gọi pause/play lên audio khác để tránh xung đột Google/Chrome/Safari
       SoundFX.ensureCtx();
       SoundFX.preloadLocalMp3();
-      // Phát thẳng video intro CÓ TIẾNG ngay trong user gesture!
       playShotIntro();
     }
 
@@ -1682,7 +1718,6 @@
       fb.classList.remove('show');
       vid.style.display = 'block';
 
-      // Ép mở tiếng tuyệt đối trước và trong khi phát
       vid.removeAttribute('muted');
       vid.muted = false;
       vid.defaultMuted = false;
@@ -1887,7 +1922,7 @@
       await sleep(600);
       if (token.aborted) return;
 
-      // 1. Gõ "THƯ CHÚC MỪNG" (có viền ngoài #FDF7D2 cỡ 40)
+      // 1. Gõ "THƯ CHÚC MỪNG"
       if (!await typeDualTitle(txtTitleStroke, txtTitleFill, LETTER_CONTENT.title, 48, token)) return;
       await sleep(240);
 
@@ -1909,7 +1944,7 @@
     }
 
     /* =====================================================================
-       7. LƯU ẢNH KỶ NIỆM 1920x1080 PNG (CHUẨN BỐ CỤC CANVA + LINH VẬT MỚI)
+       7. LƯU ẢNH KỶ NIỆM 4K RETINA PNG (KHỚP 1:1 BẢN WEB)
        ===================================================================== */
     function drawJustifiedParagraph(ctx, text, x, startY, maxWidth, lineHeight) {
       const words = text.split(' ');
@@ -1969,7 +2004,6 @@
       modal.classList.add('open');
     }
 
-    /* Vẽ chữ căn giữa hỗ trợ giãn chữ chính xác, tách hoàn toàn lớp bóng khỏi lớp viền/màu */
     function drawCenteredTrackedText(ctx, text, centerX, y, spacingPx, drawMode = 'fill') {
       const str = String(text || '').normalize('NFC');
       if (!str) return;
@@ -1999,6 +2033,14 @@
       document.getElementById('pngSaveModal').classList.remove('open');
     }
 
+    function openQrGroupModal() {
+      document.getElementById('qrGroupModal').classList.add('open');
+    }
+
+    function closeQrGroupModal() {
+      document.getElementById('qrGroupModal').classList.remove('open');
+    }
+
     function triggerBlobDownload(blobUrl, fileName) {
       const link = document.createElement('a');
       link.href = blobUrl;
@@ -2012,7 +2054,6 @@
       }, 1500);
     }
 
-    /* Lấy tọa độ Y chính xác của phần tử chữ từ DOM đang hiển thị (quy đổi về hệ 1920x1080) */
     function getStageRectIn1080(elId, fallbackRect) {
       const stage = document.getElementById('stageViewport');
       const el = document.getElementById(elId);
@@ -2052,31 +2093,24 @@
 
       const cx = 208 + 1101 / 2;
 
-      /* Lấy tọa độ trực tiếp từ bản Web đang hiển thị để PNG khớp 1:1 từng pixel */
       const titleRect = getStageRectIn1080('txtTitleFill', { top: 252, bottom: 338, height: 86 });
       const nameRect  = getStageRectIn1080('txtName',      { top: 372, bottom: 433, height: 61 });
       const bodyRect  = getStageRectIn1080('txtBody',      { left: 252, top: 444, width: 1010 });
       const wishRect  = getStageRectIn1080('txtWish',      { top: 678, bottom: 712, height: 34 });
 
-      /* -------------------------------------------------------------------
-         1. THƯ CHÚC MỪNG — Render 3 lớp độc lập ở 4K (3840x2160)
-            Lớp 1: Bóng mềm cực gọn | Lớp 2: Viền #FDF7D2 sắc nét không loè
-            Lớp 3: Gradient #FFDE59 -> #FF914D khớp đúng chiều cao thân chữ
-         ------------------------------------------------------------------- */
+      /* 1. THƯ CHÚC MỪNG — 3 lớp độc lập sắc nét ở 4K */
       ctx.save();
       ctx.font = '800 74px "UTM Kabel KT", "Paytone One", "Baloo 2", sans-serif';
       ctx.textBaseline = 'middle';
       ctx.lineJoin = 'round';
       ctx.miterLimit = 2;
       const titleCenterY = titleRect.top + titleRect.height / 2;
-      const titleSpacing = 74 * 0.04; // Khớp chính xác CSS letter-spacing: 0.04em
+      const titleSpacing = 74 * 0.04;
 
-      // Đo biên thực của nét chữ để đặt gradient chuẩn xác từ đỉnh đến đáy chữ
       const tm = ctx.measureText(LETTER_CONTENT.title);
       const tAsc = (tm.actualBoundingBoxAscent && tm.actualBoundingBoxAscent > 10) ? tm.actualBoundingBoxAscent : 34;
       const tDes = (tm.actualBoundingBoxDescent && tm.actualBoundingBoxDescent > 10) ? tm.actualBoundingBoxDescent : 34;
 
-      // Lớp 1: Bóng nhẹ phía sau toàn chữ (tách riêng nên không bao giờ đè bẩn lên chữ kế bên)
       ctx.lineWidth = 8.4;
       ctx.strokeStyle = 'rgba(72, 0, 0, 0.34)';
       ctx.shadowColor = 'rgba(72, 0, 0, 0.34)';
@@ -2085,7 +2119,6 @@
       ctx.shadowOffsetY = 2.5 * scaleFactor;
       drawCenteredTrackedText(ctx, LETTER_CONTENT.title, cx, titleCenterY, titleSpacing, 'stroke');
 
-      // Lớp 2: Viền ngoài #FDF7D2 hoàn toàn KHÔNG shadow -> sắc như vector trên web
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 0;
@@ -2093,7 +2126,6 @@
       ctx.strokeStyle = '#FDF7D2';
       drawCenteredTrackedText(ctx, LETTER_CONTENT.title, cx, titleCenterY, titleSpacing, 'stroke');
 
-      // Lớp 3: Phủ gradient trên -> dưới #FFDE59 -> #FF914D
       const gTitle = ctx.createLinearGradient(0, titleCenterY - tAsc, 0, titleCenterY + tDes);
       gTitle.addColorStop(0, '#FFDE59');
       gTitle.addColorStop(1, '#FF914D');
@@ -2101,9 +2133,7 @@
       drawCenteredTrackedText(ctx, LETTER_CONTENT.title, cx, titleCenterY, titleSpacing, 'fill');
       ctx.restore();
 
-      /* -------------------------------------------------------------------
-         2. HỌ VÀ TÊN (UTM Aristote) — Vẽ liền nét chữ viết tay, tách bóng & chữ
-         ------------------------------------------------------------------- */
+      /* 2. HỌ VÀ TÊN (UTM Aristote) */
       const nameStr = STATE.recipientName || APPROVED_RECIPIENTS[0];
       ctx.save();
       ctx.textAlign = 'center';
@@ -2112,7 +2142,6 @@
       if ('letterSpacing' in ctx) ctx.letterSpacing = '1.5px';
       const nameCenterY = nameRect.top + nameRect.height / 2;
 
-      // Lớp 1: Bóng gọn không loè
       ctx.fillStyle = 'rgba(68, 0, 0, 0.38)';
       ctx.shadowColor = 'rgba(68, 0, 0, 0.38)';
       ctx.shadowBlur = 3.0 * scaleFactor;
@@ -2120,7 +2149,6 @@
       ctx.shadowOffsetY = 2.0 * scaleFactor;
       ctx.fillText(nameStr, cx, nameCenterY);
 
-      // Lớp 2: Chữ chính sắc nét tuyệt đối
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 0;
@@ -2131,14 +2159,11 @@
       ctx.fillText(nameStr, cx, nameCenterY);
       ctx.restore();
 
-      /* -------------------------------------------------------------------
-         3. NỘI DUNG CHÍNH (SVN-Cookies, justify) — Tách lớp bóng khỏi lớp chữ
-         ------------------------------------------------------------------- */
+      /* 3. NỘI DUNG CHÍNH (SVN-Cookies, justify) */
       ctx.save();
       ctx.font = '600 28.5px "SVN-Cookies", "Baloo 2", sans-serif';
       const bodyTop = Math.round(bodyRect.top || 444);
 
-      // Lớp 1: Bóng gọn nhẹ
       ctx.fillStyle = 'rgba(68, 0, 0, 0.36)';
       ctx.shadowColor = 'rgba(68, 0, 0, 0.36)';
       ctx.shadowBlur = 2.4 * scaleFactor;
@@ -2146,7 +2171,6 @@
       ctx.shadowOffsetY = 1.6 * scaleFactor;
       drawJustifiedParagraph(ctx, LETTER_CONTENT.body, 252, bodyTop, 1010, 41.5);
 
-      // Lớp 2: Chữ chính sắc nét không loè
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 0;
@@ -2157,9 +2181,7 @@
       drawJustifiedParagraph(ctx, LETTER_CONTENT.body, 252, bodyTop, 1010, 41.5);
       ctx.restore();
 
-      /* -------------------------------------------------------------------
-         4. CÂU CHÚC CUỐI (SVN-Cookie) — Dời sang phải, tách lớp bóng & chữ
-         ------------------------------------------------------------------- */
+      /* 4. CÂU CHÚC CUỐI (SVN-Cookie) */
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -2167,7 +2189,6 @@
       const wishCx = 442 + 820 / 2;
       const wishCenterY = wishRect.top + wishRect.height / 2;
 
-      // Lớp 1: Bóng gọn nhẹ
       ctx.fillStyle = 'rgba(68, 0, 0, 0.38)';
       ctx.shadowColor = 'rgba(68, 0, 0, 0.38)';
       ctx.shadowBlur = 2.4 * scaleFactor;
@@ -2175,7 +2196,6 @@
       ctx.shadowOffsetY = 1.6 * scaleFactor;
       ctx.fillText(LETTER_CONTENT.wish, wishCx, wishCenterY, 816);
 
-      // Lớp 2: Chữ chính sắc nét
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 0;
@@ -2192,7 +2212,7 @@
         const pw = Math.round(port.naturalWidth * (ph / port.naturalHeight));
         ctx.drawImage(port, 1920 - pw - 42, 1080 - ph, pw, ph);
       }
-      // Linh vật dê (nhỏ gọn, không đụng chữ)
+      // Linh vật dê
       if (goat && goat.complete && goat.naturalWidth) {
         const gh = 376;
         const gw = Math.round(goat.naturalWidth * (gh / goat.naturalHeight));
@@ -2209,7 +2229,6 @@
         const safeName = nameStr.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_');
         const fileName = `Thu_Chuc_Mung_${safeName || 'XTN2027'}.png`;
 
-        // Xuất ở độ phân giải 4K (3840x2160, 2x Retina) để chữ sắc như vector trên web; tự lùi về 1x nếu máy yếu
         let c;
         try {
           c = renderCardToCanvas(2);
@@ -2270,6 +2289,11 @@
       playShotIntro();
     });
     document.getElementById('btnDownloadCard').addEventListener('click', downloadCardPng);
+    document.getElementById('btnOpenGroupQr').addEventListener('click', openQrGroupModal);
+    document.getElementById('btnCloseQrModal').addEventListener('click', closeQrGroupModal);
+    document.getElementById('qrGroupModal').addEventListener('click', (e) => {
+      if (e.target.id === 'qrGroupModal') closeQrGroupModal();
+    });
     document.getElementById('btnClosePngModal').addEventListener('click', closePngSaveModal);
     document.getElementById('pngSaveModal').addEventListener('click', (e) => {
       if (e.target.id === 'pngSaveModal') closePngSaveModal();
