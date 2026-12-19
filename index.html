@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Thư Chúc Mừng • Ban Chỉ Huy Đội Hình Văn Phòng Chiến Dịch — XTN 2027</title>
+
+  <!-- Google Fonts dự phòng sát nét với UTM Kabel KT, UTM Aristote & SVN-Cookies -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@600;700;800;900&family=Paytone+One&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       FONT CHÍNH THỨC (Tự nhận khi đặt file .ttf vào thư mục assets/fonts/)
+       ===================================================================== */
+    @font-face {
+      font-family: 'UTM Kabel KT';
+      src: local('UTM Kabel KT'), local('UTMKabelKT'),
+           url('./assets/fonts/UTM-Kabel-KT.ttf') format('truetype'),
+           url('./assets/fonts/UTM Kabel KT.ttf') format('truetype'),
+           url('./assets/fonts/UTM-Kabel-KT.otf') format('opentype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'UTM Aristote';
+      src: local('UTM Aristote'), local('UTMAristote'),
+           url('./assets/fonts/UTM-Aristote.ttf') format('truetype'),
+           url('./assets/fonts/UTM Aristote.ttf') format('truetype'),
+           url('./assets/fonts/UTM-Aristote.otf') format('opentype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'SVN-Cookies';
+      src: local('SVN-Cookies'), local('SVN-Cookie'), local('SVN Cookies'),
+           url('./assets/fonts/SVN-Cookies.ttf') format('truetype'),
+           url('./assets/fonts/SVN-Cookie.ttf') format('truetype'),
+           url('./assets/fonts/SVN Cookies.ttf') format('truetype'),
+           url('./assets/fonts/SVN-Cookies.otf') format('opentype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'SVN-Cookie';
+      src: local('SVN-Cookie'), local('SVN-Cookies'), local('SVN Cookies'),
+           url('./assets/fonts/SVN-Cookie.ttf') format('truetype'),
+           url('./assets/fonts/SVN-Cookies.ttf') format('truetype'),
+           url('./assets/fonts/SVN-Cookie.otf') format('opentype');
+      font-display: swap;
+    }
+
+    :root {
+      --crimson-dark: #420408;
+      --crimson-deep: #6b080e;
+      --crimson-mid: #a90c14;
+      --gold-1: #FFDE59;
+      --gold-2: #FF914D;
+      --cream-1: #FFF9DB;
+      --cream-2: #FFE591;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #230205;
+      color: var(--cream-1);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    /* =====================================================================
+       CANVAS HIỆU ỨNG NỀN & PHÁO HOA (PHỦ TOÀN MÀN HÌNH)
+       ===================================================================== */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Chớp sáng vàng chuyển cảnh 00 -> Thư Chúc Mừng */
+    #flashOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, #FFFDF0 0%, #FFDE59 45%, #FF914D 85%, rgba(169,12,20,0) 100%);
+      transition: opacity 0.65s ease-out;
+    }
+    #flashOverlay.boom {
+      opacity: 1;
+      transition: opacity 0.08s ease-in;
+    }
+
+    /* =====================================================================
+       HỆ THỐNG 4 SHOT KHÔNG CUỘN TRANG
+       ===================================================================== */
+    .shot {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+      z-index: 10;
+    }
+    .shot.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 20;
+    }
+
+    /* =====================================================================
+       SHOT 1: MÀN HÌNH SẴN SÀNG (NGHỆ THUẬT & TRANG TRỌNG)
+       ===================================================================== */
+    #shotReady {
+      background: radial-gradient(ellipse at 50% 42%, #8e0b12 0%, #4c0408 58%, #210104 100%);
+      flex-direction: column;
+      padding: 24px;
+      text-align: center;
+    }
+    .ready-bg-blur {
+      position: absolute;
+      inset: -20px;
+      background-image: url('./assets/bg.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.16;
+      filter: blur(8px) saturate(1.15);
+      pointer-events: none;
+    }
+    .ready-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 222, 89, 0.09) 0%, rgba(30, 1, 4, 0.78) 78%);
+      pointer-events: none;
+    }
+    .ready-card {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      width: 100%;
+      padding: clamp(28px, 5vw, 48px) clamp(22px, 5vw, 44px);
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(112, 8, 14, 0.76) 0%, rgba(56, 3, 7, 0.88) 100%);
+      border: 1.5px solid rgba(255, 229, 145, 0.38);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(255, 222, 89, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .ready-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: clamp(11px, 1.5vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFE591;
+      background: rgba(255, 222, 89, 0.1);
+      border: 1px solid rgba(255, 222, 89, 0.34);
+      margin-bottom: 20px;
+    }
+    .ready-title {
+      font-family: 'UTM Kabel KT', 'Paytone One', 'Baloo 2', sans-serif;
+      font-size: clamp(30px, 5.2vw, 52px);
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      background: linear-gradient(180deg, #FFDE59 0%, #FF914D 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+      margin-bottom: 12px;
+    }
+    .ready-subtitle {
+      font-family: 'SVN-Cookies', 'Baloo 2', 'Quicksand', sans-serif;
+      font-size: clamp(15px, 2.2vw, 19px);
+      line-height: 1.55;
+      color: #FFF3C4;
+      opacity: 0.92;
+      margin-bottom: 26px;
+    }
+    .name-entry-wrap {
+      margin: 0 auto 24px;
+      max-width: 440px;
+      text-align: left;
+    }
+    .name-entry-wrap.hidden {
+      display: none;
+    }
+    .name-entry-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFE591;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .name-entry-input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 229, 145, 0.45);
+      background: rgba(34, 2, 5, 0.6);
+      color: #FFF9DB;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .name-entry-input::placeholder {
+      color: rgba(255, 229, 145, 0.42);
+      font-weight: 600;
+    }
+    .name-entry-input:focus {
+      border-color: #FFDE59;
+      box-shadow: 0 0 0 4px rgba(255, 222, 89, 0.18);
+    }
+
+    .btn-ready {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 40px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(15px, 2vw, 18px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #520509;
+      background: linear-gradient(180deg, #FFF3B0 0%, #FFDE59 45%, #FF914D 100%);
+      box-shadow: 0 10px 34px rgba(255, 145, 77, 0.48), 0 0 0 2px rgba(255, 249, 219, 0.55) inset;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
+      overflow: hidden;
+    }
+    .btn-ready::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+      transform: rotate(22deg);
+      animation: btnShine 2.8s ease-in-out infinite;
+    }
+    .btn-ready:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 44px rgba(255, 222, 89, 0.62), 0 0 0 2px rgba(255, 249, 219, 0.85) inset;
+    }
+    .btn-ready:active {
+      transform: scale(0.97);
+    }
+    @keyframes btnShine {
+      0%, 55% { left: -60%; }
+      100% { left: 135%; }
+    }
+    .ready-hint {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: rgba(255, 229, 145, 0.68);
+    }
+
+    /* =====================================================================
+       SHOT 2: VIDEO INTRO 10 GIÂY
+       ===================================================================== */
+    #shotIntro {
+      background: #140103;
+    }
+    #introVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0d0002;
+    }
+    #fallbackIntro {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #7f0910 0%, #2b0104 75%);
+    }
+    #fallbackIntro.show {
+      display: flex;
+    }
+    .fb-line-1 {
+      font-size: clamp(13px, 2vw, 18px);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #FFE591;
+      opacity: 0;
+      animation: fadeRise 1s ease forwards 0.3s;
+    }
+    .fb-line-2 {
+      font-family: 'UTM Kabel KT', 'Paytone One', sans-serif;
+      font-size: clamp(32px, 6.5vw, 76px);
+      margin: 12px 0;
+      background: linear-gradient(180deg, #FFDE59 0%, #FF914D 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      animation: fadeRise 1.1s ease forwards 1.1s;
+    }
+    .fb-line-3 {
+      font-size: clamp(15px, 2.4vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #FFF9DB;
+      opacity: 0;
+      animation: fadeRise 1s ease forwards 2.1s;
+    }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .btn-skip-intro {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 35;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 229, 145, 0.35);
+      background: rgba(25, 2, 4, 0.62);
+      color: #FFE591;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s, background 0.2s;
+    }
+    .btn-skip-intro.show {
+      opacity: 0.85;
+      pointer-events: auto;
+    }
+    .btn-skip-intro:hover {
+      opacity: 1;
+      background: rgba(120, 10, 18, 0.88);
+    }
+
+    /* =====================================================================
+       SHOT 3: ĐẾM NGƯỢC KỊCH TÍNH 10 -> 00
+       ===================================================================== */
+    #shotCountdown {
+      background: radial-gradient(circle at center, #780910 0%, #370206 58%, #150002 100%);
+      flex-direction: column;
+      gap: 24px;
+    }
+    .cd-pulse-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 222, 89, 0.22) 0%, transparent 56%);
+      opacity: 0.25;
+      transition: opacity 0.18s;
+      pointer-events: none;
+    }
+    .cd-pulse-bg.beat {
+      opacity: 0.85;
+    }
+    .cd-label {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(12px, 1.8vw, 17px);
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #FFE591;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.6);
+    }
+    .cd-ring-wrap {
+      position: relative;
+      z-index: 2;
+      width: min(58vw, 58vh, 330px);
+      height: min(58vw, 58vh, 330px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cd-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .cd-ring-outer {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 222, 89, 0.42);
+      animation: spinSlow 14s linear infinite;
+    }
+    .cd-ring-inner {
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 229, 145, 0.25);
+      animation: spinReverse 9s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+
+    .cd-shockwave {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 222, 89, 0.8);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cd-shockwave.fire {
+      animation: shockwaveExpand 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shockwaveExpand {
+      0%   { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    .cd-number {
+      font-family: 'UTM Kabel KT', 'Paytone One', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(78px, 16vw, 152px);
+      line-height: 1;
+      background: linear-gradient(180deg, #FFF9DB 0%, #FFDE59 50%, #FF914D 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(255, 145, 77, 0.6));
+      transform: scale(1);
+    }
+    .cd-number.pop {
+      animation: cdPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cd-number.urgent {
+      filter: drop-shadow(0 0 32px rgba(255, 222, 89, 0.95));
+    }
+    @keyframes cdPop {
+      0%   { transform: scale(1.42); opacity: 0.35; }
+      60%  { transform: scale(0.95); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .cd-sub {
+      position: relative;
+      z-index: 2;
+      font-family: 'SVN-Cookies', 'Baloo 2', sans-serif;
+      font-size: clamp(15px, 2vw, 20px);
+      color: rgba(255, 249, 219, 0.82);
+      letter-spacing: 0.04em;
+    }
+
+    /* =====================================================================
+       SHOT 4: THIỆP THƯ CHÚC MỪNG 1920x1080 (TỰ CO GIÃN KHÍT MỌI MÀN HÌNH)
+       ===================================================================== */
+    #shotLetter {
+      background: radial-gradient(ellipse at center, #6c080e 0%, #260104 82%);
+    }
+    .stage-viewport {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: center center;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72), 0 0 0 2px rgba(255, 229, 145, 0.22);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #9f0b11;
+      flex-shrink: 0;
+    }
+
+    /* Lớp 1: Nền thiệp đỏ 1920x1080 gốc */
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Lớp ánh sáng mềm sau khung nội dung */
+    .stage-glow {
+      position: absolute;
+      left: 208px;
+      top: 216px;
+      width: 1101px;
+      height: 546px;
+      border-radius: 42px;
+      background: radial-gradient(ellipse at 50% 48%, rgba(92, 3, 7, 0.36) 0%, rgba(72, 2, 6, 0.16) 70%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Lớp 2: Khung chữ chạy từng ký tự (nằm gọn tuyệt đối trong viền vàng x:208..1309, y:216..762) */
+    .letter-box {
+      position: absolute;
+      left: 236px;
+      top: 232px;
+      width: 1045px;
+      height: 514px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 24px;
+      gap: 14px;
+    }
+
+    /* 1. TIÊU ĐỀ: THƯ CHÚC MỪNG — UTM KABEL KT, #FFDE59 -> #FF914D (trên -> dưới) */
+    .letter-title-wrap {
+      filter: drop-shadow(0 4px 8px rgba(72, 0, 0, 0.58));
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter-title {
+      font-family: 'UTM Kabel KT', 'Paytone One', 'Baloo 2', sans-serif;
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FFDE59 0%, #FF914D 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* 2. HỌ VÀ TÊN — UTM ARISTOTE, #FFF9DB -> #FFE591 (trung tâm -> ngoài) */
+    .letter-name-wrap {
+      filter: drop-shadow(0 3px 7px rgba(68, 0, 0, 0.6));
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 980px;
+    }
+    .letter-name {
+      font-family: 'UTM Aristote', 'Be Vietnam Pro', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: radial-gradient(ellipse at center, #FFF9DB 0%, #FFE591 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* Đường kẻ hoa văn mảnh giữa tên và nội dung */
+    .letter-divider {
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #FFE591 25%, #FFF9DB 50%, #FFE591 75%, transparent 100%);
+      opacity: 0;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s;
+      margin: -2px 0 2px;
+    }
+    .letter-divider.show {
+      width: 420px;
+      opacity: 0.85;
+    }
+
+    /* 3. NỘI DUNG CHÍNH — SVN-COOKIES, #FFF9DB -> #FFE591 (trung tâm -> ngoài) */
+    .letter-body-wrap {
+      filter: drop-shadow(0 2px 5px rgba(68, 0, 0, 0.58));
+      width: 100%;
+      max-width: 970px;
+      min-height: 162px;
+    }
+    .letter-body {
+      font-family: 'SVN-Cookies', 'SVN-Cookie', 'Baloo 2', 'Quicksand', sans-serif;
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.48;
+      letter-spacing: 0.01em;
+      background: radial-gradient(ellipse at center, #FFF9DB 0%, #FFE591 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* 4. CÂU CHÚC KẾT — SVN-COOKIE, #FFF9DB -> #FFE591 (trung tâm -> ngoài) */
+    .letter-wish-wrap {
+      filter: drop-shadow(0 2px 6px rgba(68, 0, 0, 0.62));
+      width: 100%;
+      max-width: 940px;
+      min-height: 54px;
+      margin-top: 2px;
+    }
+    .letter-wish {
+      font-family: 'SVN-Cookie', 'SVN-Cookies', 'Baloo 2', 'Quicksand', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.4;
+      background: radial-gradient(ellipse at center, #FFF9DB 0%, #FFE591 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* Con trỏ gõ chữ lấp lánh */
+    .typing-caret {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background: #FFDE59;
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      border-radius: 2px;
+      box-shadow: 0 0 10px #FFDE59;
+      animation: caretBlink 0.65s step-end infinite;
+    }
+    @keyframes caretBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Lớp 3: Chân dung + Cụm XTN VPCD 2027 bên phải */
+    .stage-portrait {
+      position: absolute;
+      right: 22px;
+      bottom: 12px;
+      height: 865px;
+      width: auto;
+      z-index: 14;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(55px) scale(0.95);
+      filter: drop-shadow(0 12px 24px rgba(80, 0, 0, 0.36));
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage-portrait.in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Lớp 4: Linh vật dê cầm loa bên dưới trái */
+    .stage-goat {
+      position: absolute;
+      left: 38px;
+      bottom: 22px;
+      height: 395px;
+      width: auto;
+      z-index: 15;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50px, 45px) scale(0.75) rotate(-8deg);
+      filter: drop-shadow(0 10px 18px rgba(105, 8, 12, 0.34));
+      transition: opacity 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .stage-goat.in {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+      animation: goatFloat 3.4s ease-in-out 1.1s infinite;
+    }
+    @keyframes goatFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-9px) rotate(1.8deg); }
+    }
+
+    /* =====================================================================
+       THANH ĐIỀU KHIỂN TINH TẾ Ở GÓC MÀN HÌNH
+       ===================================================================== */
+    .top-tools {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 229, 145, 0.35);
+      background: rgba(34, 2, 5, 0.58);
+      color: #FFE591;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .icon-btn:hover {
+      background: rgba(128, 10, 18, 0.88);
+      transform: scale(1.06);
+    }
+
+    .letter-actions {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 60;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .letter-actions.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .pill-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 229, 145, 0.45);
+      background: rgba(45, 3, 7, 0.78);
+      color: #FFF9DB;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .pill-btn:hover {
+      background: rgba(145, 12, 20, 0.92);
+      transform: translateY(-1px);
+    }
+    .pill-btn.primary {
+      background: linear-gradient(180deg, #FFDE59 0%, #FF914D 100%);
+      color: #520509;
+      border-color: #FFF9DB;
+    }
+
+    /* =====================================================================
+       MODAL CÀI ĐẶT & TẠO LINK GỬI RIÊNG (DÀNH CHO BTC)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(15, 0, 2, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 580px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #2b0408;
+      border: 1.5px solid rgba(255, 229, 145, 0.38);
+      border-radius: 22px;
+      padding: 24px;
+      color: #FFF9DB;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      user-select: text;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 229, 145, 0.2);
+    }
+    .modal-head h2 {
+      font-size: 18px;
+      color: #FFDE59;
+    }
+    .cfg-group {
+      margin-bottom: 14px;
+    }
+    .cfg-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFE591;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .cfg-input, .cfg-textarea, .cfg-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 229, 145, 0.3);
+      background: rgba(0, 0, 0, 0.35);
+      color: #FFF9DB;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .cfg-textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+    .cfg-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .link-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 222, 89, 0.08);
+      border: 1px solid rgba(255, 222, 89, 0.2);
+      font-size: 13px;
+    }
+    .link-row b { color: #FFDE59; }
+    .mini-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 222, 89, 0.45);
+      background: rgba(255, 222, 89, 0.16);
+      color: #FFF9DB;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-btn:hover { background: rgba(255, 222, 89, 0.32); }
+
+    .toast-bar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 120;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 222, 89, 0.96);
+      color: #4a0408;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
+    }
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .cfg-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas hạt vàng & pháo hoa -->
+  <canvas id="fxCanvas"></canvas>
+  <div id="flashOverlay"></div>
+  <div id="toastBar" class="toast-bar"></div>
+
+  <!-- Nhạc nền (tự nạp ./assets/music.mp3 khi có file) -->
+  <audio id="bgMusic" src="./assets/music.mp3" loop preload="auto"></audio>
+
+  <!-- Nút góc trên phải -->
+  <div class="top-tools">
+    <button id="btnMute" class="icon-btn" title="Bật / Tắt âm thanh">🔊</button>
+    <button id="btnSettings" class="icon-btn" title="Cài đặt & Tạo link gửi riêng">⚙️</button>
+  </div>
+
+  <!-- ===================================================================
+       SHOT 1: MÀN HÌNH SẴN SÀNG
+       =================================================================== -->
+  <section id="shotReady" class="shot active">
+    <div class="ready-bg-blur"></div>
+    <div class="ready-vignette"></div>
+    <div class="ready-card">
+      <div class="ready-kicker">✨ XUÂN TÌNH NGUYỆN 2027 • VĂN PHÒNG CHIẾN DỊCH</div>
+      <h1 class="ready-title">CÔNG BỐ KẾT QUẢ</h1>
+      <p class="ready-subtitle" id="readySubtitle">
+        Một bức thư chúc mừng đặc biệt đang chờ được mở ra.<br />
+        Hãy bật loa và nhấn nút bên dưới khi bạn đã sẵn sàng!
+      </p>
+
+      <div id="nameEntryWrap" class="name-entry-wrap">
+        <label class="name-entry-label" for="inputRecipientName">Họ và tên người nhận thư</label>
+        <input id="inputRecipientName" class="name-entry-input" type="text" placeholder="VD: NGUYỄN TRẦN ĐỨC HUY" autocomplete="off" />
+      </div>
+
+      <button id="btnStartShow" class="btn-ready">✨ TÔI ĐÃ SẴN SÀNG</button>
+      <div class="ready-hint">🔊 Khuyến khích mở âm lượng để trải nghiệm trọn vẹn</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SHOT 2: VIDEO INTRO 10 GIÂY
+       =================================================================== -->
+  <section id="shotIntro" class="shot">
+    <video id="introVideo" playsinline webkit-playsinline preload="auto" src="./assets/intro.mp4"></video>
+    <div id="fallbackIntro">
+      <div class="fb-line-1">ĐẠI HỌC Y DƯỢC THÀNH PHỐ HỒ CHÍ MINH</div>
+      <div class="fb-line-2">XUÂN TÌNH NGUYỆN 2027</div>
+      <div class="fb-line-3">ĐỘI HÌNH VĂN PHÒNG CHIẾN DỊCH</div>
+    </div>
+    <button id="btnSkipIntro" class="btn-skip-intro">Bỏ qua Intro ›</button>
+  </section>
+
+  <!-- ===================================================================
+       SHOT 3: ĐẾM NGƯỢC KỊCH TÍNH 10 GIÂY
+       =================================================================== -->
+  <section id="shotCountdown" class="shot">
+    <div id="cdPulseBg" class="cd-pulse-bg"></div>
+    <div class="cd-label">✨ KẾT QUẢ SẼ ĐƯỢC HÉ LỘ SAU ✨</div>
+    <div class="cd-ring-wrap">
+      <div class="cd-ring-outer"></div>
+      <div class="cd-ring-inner"></div>
+      <div id="cdShockwave" class="cd-shockwave"></div>
+      <svg class="cd-svg" viewBox="0 0 220 220">
+        <defs>
+          <linearGradient id="cdGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFF9DB" />
+            <stop offset="50%" stop-color="#FFDE59" />
+            <stop offset="100%" stop-color="#FF914D" />
+          </linearGradient>
+        </defs>
+        <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,229,145,0.16)" stroke-width="8" />
+        <circle id="cdArc" cx="110" cy="110" r="96" fill="none" stroke="url(#cdGrad)" stroke-width="8"
+                stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0" />
+      </svg>
+      <div id="cdNumber" class="cd-number">10</div>
+    </div>
+    <div class="cd-sub">Đội hình Văn phòng Chiến dịch • Xuân Tình Nguyện 2027</div>
+  </section>
+
+  <!-- ===================================================================
+       SHOT 4: THIỆP THƯ CHÚC MỪNG 16:9 CHẠY TỪNG CHỮ MỘT
+       =================================================================== -->
+  <section id="shotLetter" class="shot">
+    <div id="stageViewport" class="stage-viewport">
+      <img id="stageBgImg" class="stage-bg" src="./assets/bg.jpg" alt="Nền Thư Chúc Mừng" />
+      <div class="stage-glow"></div>
+
+      <!-- Khung chạy chữ nằm chính giữa khung viền vàng -->
+      <div class="letter-box">
+        <div class="letter-title-wrap">
+          <div id="txtTitle" class="letter-title"></div>
+        </div>
+        <div class="letter-name-wrap">
+          <div id="txtName" class="letter-name"></div>
+        </div>
+        <div id="letterDivider" class="letter-divider"></div>
+        <div class="letter-body-wrap">
+          <div id="txtBody" class="letter-body"></div>
+        </div>
+        <div class="letter-wish-wrap">
+          <div id="txtWish" class="letter-wish"></div>
+        </div>
+      </div>
+
+      <!-- Chân dung + cụm XTN VPCD 2027 -->
+      <img id="stagePortrait" class="stage-portrait" src="./assets/portrait_xtn.png" alt="Ban Chỉ huy Đội hình Văn phòng Chiến dịch" />
+
+      <!-- Linh vật dê cầm loa -->
+      <img id="stageGoat" class="stage-goat" src="./assets/mascot_goat.png" alt="Linh vật Đội hình Văn phòng Chiến dịch" />
+    </div>
+
+    <div id="letterActions" class="letter-actions">
+      <button id="btnReplay" class="pill-btn">🔄 Xem lại từ đầu</button>
+      <button id="btnDownloadCard" class="pill-btn primary">📸 Lưu ảnh Thư Chúc Mừng (PNG)</button>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       MODAL CÀI ĐẶT & TẠO LINK GỬI RIÊNG (BTC)
+       =================================================================== -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2>⚙️ Cài đặt & Tạo link gửi riêng từng người</h2>
+        <button id="btnCloseSettings" class="mini-btn">Đóng ✕</button>
+      </div>
+
+      <div class="cfg-grid-2">
+        <div class="cfg-group">
+          <label>Thời gian đếm ngược</label>
+          <select id="cfgSeconds" class="cfg-select">
+            <option value="10" selected>10 giây (mặc định)</option>
+            <option value="5">5 giây (nhanh)</option>
+            <option value="15">15 giây</option>
+            <option value="30">30 giây</option>
+          </select>
+        </div>
+        <div class="cfg-group">
+          <label>Thử file Video Intro (.mp4)</label>
+          <input id="cfgVideoFile" class="cfg-input" type="file" accept="video/*" />
+        </div>
+      </div>
+
+      <div class="cfg-grid-2">
+        <div class="cfg-group">
+          <label>Thử file Nhạc nền (.mp3)</label>
+          <input id="cfgMusicFile" class="cfg-input" type="file" accept="audio/*" />
+        </div>
+        <div class="cfg-group">
+          <label>Thử nạp Font .ttf/.otf (chọn nhiều)</label>
+          <input id="cfgFontFiles" class="cfg-input" type="file" accept=".ttf,.otf,.woff,.woff2" multiple />
+        </div>
+      </div>
+
+      <div class="cfg-group">
+        <label>Tạo link cá nhân hóa (mỗi dòng 1 Họ và Tên)</label>
+        <textarea id="cfgNameList" class="cfg-textarea">LÊ THANH HẢI
+NGUYỄN TRẦN ĐỨC HUY
+TÂN
+MẪN
+DƯƠNG
+NHƯ</textarea>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnGenLinks" class="mini-btn">🔗 Tạo danh sách link</button>
+          <button id="btnCopyAllLinks" class="mini-btn">📋 Copy toàn bộ link</button>
+        </div>
+        <div id="generatedLinks" class="link-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. NỘI DUNG THƯ CỐ ĐỊNH (CHỈ ĐỔI HỌ VÀ TÊN)
+       ===================================================================== */
+    const LETTER_CONTENT = {
+      title: 'THƯ CHÚC MỪNG',
+      body: 'Chúc mừng bạn đã chính thức được tin tưởng giao trọng trách trở thành Ban Chỉ huy Đội hình Văn phòng Chiến dịch! Một trọng trách mới, một hành trình mới và những cơ hội mới để tỏa sáng! Đây chính là sự ghi nhận xứng đáng cho tinh thần trách nhiệm, sự nhiệt huyết và những nỗ lực không ngừng của bạn.',
+      wish: 'Chúc bạn sẽ đồng hành cùng Đội hình với thật nhiều niềm vui và năng lượng!'
+    };
+
+    const STATE = {
+      recipientName: '',
+      hasUrlName: false,
+      countdownSec: 10,
+      muted: false,
+      activeShot: 'shotReady',
+      typingAbort: null,
+      cdTimer: null,
+      fallbackIntroTimer: null,
+      customMusicLoaded: false
+    };
+
+    /* =====================================================================
+       2. ĐỌC TÊN TỪ URL (?ten=... hoặc ?name=...)
+       ===================================================================== */
+    function initFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const urlTen = (params.get('ten') || params.get('name') || '').trim();
+      const urlSec = parseInt(params.get('s') || params.get('sec') || '10', 10);
+      if (!isNaN(urlSec) && urlSec >= 3 && urlSec <= 60) {
+        STATE.countdownSec = urlSec;
+        const sel = document.getElementById('cfgSeconds');
+        if (sel) sel.value = String(urlSec);
+      }
+
+      const nameWrap = document.getElementById('nameEntryWrap');
+      const nameInp = document.getElementById('inputRecipientName');
+      if (urlTen) {
+        STATE.recipientName = urlTen.toUpperCase();
+        STATE.hasUrlName = true;
+        nameWrap.classList.add('hidden');
+      } else {
+        STATE.hasUrlName = false;
+        nameWrap.classList.remove('hidden');
+        nameInp.value = '';
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBar');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    /* =====================================================================
+       3. CO GIÃN KHUNG 1920x1080 VỪA KHÍT MỌI MÀN HÌNH (KHÔNG CUỘN)
+       ===================================================================== */
+    function fitStage() {
+      const stage = document.getElementById('stageViewport');
+      if (!stage) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scale = Math.min(vw / 1920, vh / 1080);
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitStage);
+    fitStage();
+
+    /* =====================================================================
+       4. BỘ TỔNG HỢP ÂM THANH KỊCH TÍNH (WEB AUDIO API) + NHẠC NỀN MP3
+       ===================================================================== */
+    const SoundFX = (() => {
+      let ctx = null;
+      let droneOsc = null, droneGain = null, droneFilter = null;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function startCountdownDrone(totalSec) {
+        if (STATE.muted) return;
+        const c = ensureCtx();
+        if (!c) return;
+        stopDrone();
+        const now = c.currentTime;
+        droneOsc = c.createOscillator();
+        const osc2 = c.createOscillator();
+        droneFilter = c.createBiquadFilter();
+        droneGain = c.createGain();
+
+        droneOsc.type = 'sawtooth';
+        droneOsc.frequency.setValueAtTime(55, now);
+        droneOsc.frequency.exponentialRampToValueAtTime(110, now + totalSec);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(110, now);
+        osc2.frequency.exponentialRampToValueAtTime(165, now + totalSec);
+
+        droneFilter.type = 'lowpass';
+        droneFilter.frequency.setValueAtTime(160, now);
+        droneFilter.frequency.exponentialRampToValueAtTime(1200, now + totalSec);
+
+        droneGain.gain.setValueAtTime(0.001, now);
+        droneGain.gain.linearRampToValueAtTime(0.11, now + 1.2);
+        droneGain.gain.linearRampToValueAtTime(0.22, now + totalSec);
+
+        droneOsc.connect(droneFilter);
+        osc2.connect(droneFilter);
+        droneFilter.connect(droneGain);
+        droneGain.connect(c.destination);
+
+        droneOsc.start(now);
+        osc2.start(now);
+        droneOsc._pair = osc2;
+      }
+
+      function stopDrone() {
+        if (!droneOsc) return;
+        try {
+          const c = ctx;
+          if (droneGain && c) {
+            droneGain.gain.cancelScheduledValues(c.currentTime);
+            droneGain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.18);
+          }
+          const o1 = droneOsc, o2 = droneOsc._pair;
+          setTimeout(() => {
+            try { o1.stop(); o1.disconnect(); } catch (e) {}
+            try { if (o2) { o2.stop(); o2.disconnect(); } } catch (e) {}
+          }, 220);
+        } catch (e) {}
+        droneOsc = null; droneGain = null; droneFilter = null;
+      }
+
+      function playCountdownTick(secLeft) {
+        if (STATE.muted) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+
+        // 1. Nhịp tim sub-bass mạnh
+        const sub = c.createOscillator();
+        const subG = c.createGain();
+        sub.type = 'sine';
+        const baseFreq = secLeft <= 3 ? 115 : 85;
+        sub.frequency.setValueAtTime(baseFreq, now);
+        sub.frequency.exponentialRampToValueAtTime(36, now + 0.28);
+        subG.gain.setValueAtTime(secLeft <= 3 ? 0.55 : 0.38, now);
+        subG.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        sub.connect(subG); subG.connect(c.destination);
+        sub.start(now); sub.stop(now + 0.36);
+
+        // 2. Tiếng kim đồng hồ sắc nét
+        const tick = c.createOscillator();
+        const tickG = c.createGain();
+        tick.type = 'triangle';
+        tick.frequency.setValueAtTime(secLeft <= 3 ? 1480 : 1080, now);
+        tick.frequency.exponentialRampToValueAtTime(420, now + 0.06);
+        tickG.gain.setValueAtTime(0.24, now);
+        tickG.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        tick.connect(tickG); tickG.connect(c.destination);
+        tick.start(now); tick.stop(now + 0.08);
+
+        // 3. Dồn trống tăng kịch tính ở 5 giây cuối
+        if (secLeft <= 5 && secLeft >= 1) {
+          const hits = secLeft <= 2 ? 4 : 2;
+          for (let h = 1; h < hits; h++) {
+            const t = now + (h / hits) * 0.92;
+            const sn = c.createOscillator();
+            const snG = c.createGain();
+            sn.type = 'square';
+            sn.frequency.setValueAtTime(220 + (5 - secLeft) * 40, t);
+            sn.frequency.exponentialRampToValueAtTime(90, t + 0.08);
+            snG.gain.setValueAtTime(0.09, t);
+            snG.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+            sn.connect(snG); snG.connect(c.destination);
+            sn.start(t); sn.stop(t + 0.1);
+          }
+        }
+
+        // 4. Riser cao dần ở 3 giây cuối
+        if (secLeft === 3) {
+          const riser = c.createOscillator();
+          const rG = c.createGain();
+          riser.type = 'sine';
+          riser.frequency.setValueAtTime(280, now);
+          riser.frequency.exponentialRampToValueAtTime(1400, now + 2.95);
+          rG.gain.setValueAtTime(0.005, now);
+          rG.gain.linearRampToValueAtTime(0.16, now + 2.85);
+          rG.gain.exponentialRampToValueAtTime(0.001, now + 3.0);
+          riser.connect(rG); rG.connect(c.destination);
+          riser.start(now); riser.stop(now + 3.05);
+        }
+      }
+
+      function playRevealFanfare() {
+        stopDrone();
+        if (STATE.muted) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+
+        // Tiếng chiêng/boom bùng nổ
+        const boom = c.createOscillator();
+        const boomG = c.createGain();
+        boom.type = 'sine';
+        boom.frequency.setValueAtTime(150, now);
+        boom.frequency.exponentialRampToValueAtTime(34, now + 0.9);
+        boomG.gain.setValueAtTime(0.6, now);
+        boomG.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+        boom.connect(boomG); boomG.connect(c.destination);
+        boom.start(now); boom.stop(now + 1.2);
+
+        // Hợp âm kèn đồng/chuông rạng rỡ (C5 - E5 - G5 - C6 - E6)
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+        notes.forEach((freq, i) => {
+          const t = now + i * 0.08;
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = i < 3 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.15, t + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + 1.9);
+          osc.connect(g); g.connect(c.destination);
+          osc.start(t); osc.stop(t + 2.0);
+        });
+      }
+
+      function playKeyTick(high = false) {
+        if (STATE.muted) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(high ? 1120 + Math.random() * 180 : 760 + Math.random() * 140, now);
+        g.gain.setValueAtTime(0.032, now);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + 0.035);
+        o.connect(g); g.connect(c.destination);
+        o.start(now); o.stop(now + 0.04);
+      }
+
+      function playFireworkPop() {
+        if (STATE.muted) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const bufSize = Math.floor(c.sampleRate * 0.22);
+        const buf = c.createBuffer(1, bufSize, c.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 2.4);
+        }
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        const filt = c.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(900 + Math.random() * 700, now);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.14, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        src.connect(filt); filt.connect(g); g.connect(c.destination);
+        src.start(now);
+      }
+
+      return { ensureCtx, startCountdownDrone, stopDrone, playCountdownTick, playRevealFanfare, playKeyTick, playFireworkPop };
+    })();
+
+    function fadeInBgMusic() {
+      const audio = document.getElementById('bgMusic');
+      if (!audio || STATE.muted) return;
+      audio.volume = 0;
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          let v = 0;
+          const iv = setInterval(() => {
+            if (STATE.muted) { audio.pause(); clearInterval(iv); return; }
+            v = Math.min(0.65, v + 0.05);
+            audio.volume = v;
+            if (v >= 0.65) clearInterval(iv);
+          }, 120);
+        }).catch(() => {});
+      }
+    }
+
+    function stopBgMusic() {
+      const audio = document.getElementById('bgMusic');
+      if (!audio) return;
+      try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+    }
+
+    /* =====================================================================
+       5. CANVAS HIỆU ỨNG: CÁNH HOA BAY NHẸ, BỤI VÀNG & PHÁO HOA RỰC RỠ
+       ===================================================================== */
+    const FX = (() => {
+      const canvas = document.getElementById('fxCanvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0;
+      const ambient = [];
+      const bursts = [];
+      let mode = 'ambient'; // 'ambient' | 'countdown' | 'celebrate'
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 42; i++) {
+        ambient.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 1.5 + Math.random() * 3.2,
+          vy: -0.25 - Math.random() * 0.55,
+          vx: (Math.random() - 0.5) * 0.45,
+          a: 0.25 + Math.random() * 0.55,
+          phase: Math.random() * Math.PI * 2,
+          isPetal: i % 3 === 0
+        });
+      }
+
+      function spawnFirework(x, y, count = 48) {
+        const palette = ['#FFDE59', '#FF914D', '#FFF9DB', '#FFE591', '#FF595E', '#FFB703'];
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+          const spd = 2.4 + Math.random() * 6.4;
+          bursts.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.8 + Math.random() * 2.6,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            life: 1,
+            decay: 0.011 + Math.random() * 0.012
+          });
+        }
+        SoundFX.playFireworkPop();
+      }
+
+      function launchCelebrationSalvo() {
+        const spots = [
+          [W * 0.16, H * 0.24],
+          [W * 0.84, H * 0.22],
+          [W * 0.50, H * 0.18],
+          [W * 0.22, H * 0.48],
+          [W * 0.78, H * 0.44]
+        ];
+        spots.forEach((pt, idx) => {
+          setTimeout(() => spawnFirework(pt[0], pt[1], 54), idx * 340);
+        });
+      }
+
+      function setMode(m) { mode = m; }
+
+      function loop() {
+        ctx.clearRect(0, 0, W, H);
+
+        // Ambient sparkles & golden petals
+        for (const p of ambient) {
+          p.phase += 0.02;
+          p.x += p.vx + Math.sin(p.phase) * 0.35;
+          p.y += (mode === 'countdown' ? p.vy * 2.6 : p.vy);
+          if (p.y < -12) { p.y = H + 12; p.x = Math.random() * W; }
+          if (p.x < -12) p.x = W + 12;
+          if (p.x > W + 12) p.x = -12;
+
+          ctx.save();
+          ctx.globalAlpha = p.a * (0.65 + 0.35 * Math.sin(p.phase * 2));
+          if (p.isPetal) {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.phase);
+            ctx.fillStyle = '#FFDE59';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r * 1.9, p.r * 0.95, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = '#FFF9DB';
+            ctx.shadowColor = '#FFDE59';
+            ctx.shadowBlur = 8;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Firework particles
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vx *= 0.985;
+          b.vy = b.vy * 0.985 + 0.075;
+          b.life -= b.decay;
+          if (b.life <= 0) { bursts.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, b.life);
+          ctx.fillStyle = b.color;
+          ctx.shadowColor = b.color;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(loop);
+      }
+      loop();
+      return { spawnFirework, launchCelebrationSalvo, setMode };
+    })();
+
+    /* =====================================================================
+       6. CHUYỂN CẢNH 4 SHOT
+       ===================================================================== */
+    function switchShot(id) {
+      STATE.activeShot = id;
+      document.querySelectorAll('.shot').forEach(el => {
+        el.classList.toggle('active', el.id === id);
+      });
+    }
+
+    function cancelAllRunning() {
+      clearInterval(STATE.cdTimer);
+      clearTimeout(STATE.fallbackIntroTimer);
+      SoundFX.stopDrone();
+      stopBgMusic();
+      if (STATE.typingAbort) {
+        STATE.typingAbort.aborted = true;
+        STATE.typingAbort = null;
+      }
+      const vid = document.getElementById('introVideo');
+      if (vid) { try { vid.pause(); vid.currentTime = 0; } catch (e) {} }
+    }
+
+    /* --- BẮT ĐẦU TỪ SHOT 1 -> SHOT 2 (VIDEO INTRO) --- */
+    function startShow() {
+      if (!STATE.hasUrlName) {
+        const raw = (document.getElementById('inputRecipientName').value || '').trim();
+        STATE.recipientName = (raw || 'NGUYỄN TRẦN ĐỨC HUY').toUpperCase();
+      }
+      SoundFX.ensureCtx();
+      cancelAllRunning();
+      playShotIntro();
+    }
+
+    function playShotIntro() {
+      switchShot('shotIntro');
+      FX.setMode('ambient');
+      const vid = document.getElementById('introVideo');
+      const fb = document.getElementById('fallbackIntro');
+      const skipBtn = document.getElementById('btnSkipIntro');
+      skipBtn.classList.remove('show');
+      fb.classList.remove('show');
+      vid.style.display = 'block';
+      vid.muted = STATE.muted;
+      vid.currentTime = 0;
+
+      let finished = false;
+      const doneIntro = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(STATE.fallbackIntroTimer);
+        skipBtn.classList.remove('show');
+        try { vid.pause(); } catch (e) {}
+        playShotCountdown();
+      };
+
+      vid.onended = doneIntro;
+      skipBtn.onclick = doneIntro;
+
+      const useFallbackIntro = () => {
+        if (finished) return;
+        vid.style.display = 'none';
+        fb.classList.add('show');
+        setTimeout(() => { if (!finished) skipBtn.classList.add('show'); }, 800);
+        STATE.fallbackIntroTimer = setTimeout(doneIntro, 4200);
+      };
+
+      vid.onerror = useFallbackIntro;
+
+      const p = vid.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          setTimeout(() => { if (!finished) skipBtn.classList.add('show'); }, 1600);
+        }).catch(() => {
+          useFallbackIntro();
+        });
+      }
+    }
+
+    /* --- SHOT 3: ĐẾM NGƯỢC KỊCH TÍNH --- */
+    function playShotCountdown() {
+      switchShot('shotCountdown');
+      FX.setMode('countdown');
+
+      const total = STATE.countdownSec || 10;
+      let left = total;
+      const numEl = document.getElementById('cdNumber');
+      const arcEl = document.getElementById('cdArc');
+      const pulseEl = document.getElementById('cdPulseBg');
+      const shockEl = document.getElementById('cdShockwave');
+      const C = 603.19;
+
+      const renderBeat = (val) => {
+        numEl.textContent = String(val).padStart(2, '0');
+        numEl.classList.remove('pop', 'urgent');
+        void numEl.offsetWidth;
+        numEl.classList.add('pop');
+        if (val <= 3) numEl.classList.add('urgent');
+
+        const progress = (total - val) / total;
+        arcEl.style.transition = val === total ? 'none' : 'stroke-dashoffset 0.92s linear';
+        arcEl.style.strokeDashoffset = String(C * progress);
+
+        pulseEl.classList.add('beat');
+        setTimeout(() => pulseEl.classList.remove('beat'), 240);
+
+        shockEl.classList.remove('fire');
+        void shockEl.offsetWidth;
+        shockEl.classList.add('fire');
+
+        SoundFX.playCountdownTick(val);
+      };
+
+      SoundFX.startCountdownDrone(total);
+      renderBeat(left);
+
+      STATE.cdTimer = setInterval(() => {
+        left -= 1;
+        if (left > 0) {
+          renderBeat(left);
+        } else {
+          clearInterval(STATE.cdTimer);
+          numEl.textContent = '00';
+          arcEl.style.strokeDashoffset = String(C);
+          triggerFlashToLetter();
+        }
+      }, 1000);
+    }
+
+    function triggerFlashToLetter() {
+      const flash = document.getElementById('flashOverlay');
+      SoundFX.playRevealFanfare();
+      flash.classList.add('boom');
+      setTimeout(() => {
+        playShotLetter();
+        setTimeout(() => flash.classList.remove('boom'), 90);
+      }, 180);
+    }
+
+    /* --- SHOT 4: THIỆP THƯ CHÚC MỪNG CHẠY TỪNG CHỮ MỘT --- */
+    function sleep(ms) {
+      return new Promise(r => setTimeout(r, ms));
+    }
+
+    async function typeInto(el, text, speedMs, token, highTick = false) {
+      el.textContent = '';
+      const textNode = document.createTextNode('');
+      const caret = document.createElement('span');
+      caret.className = 'typing-caret';
+      el.appendChild(textNode);
+      el.appendChild(caret);
+
+      for (let i = 0; i < text.length; i++) {
+        if (token.aborted) return false;
+        const ch = text[i];
+        textNode.nodeValue += ch;
+        if (ch !== ' ' && i % 2 === 0) SoundFX.playKeyTick(highTick);
+
+        let delay = speedMs;
+        if (ch === ',' || ch === ';') delay = speedMs * 5.5;
+        else if (ch === '.' || ch === '!') delay = speedMs * 10;
+        await sleep(delay);
+      }
+      caret.remove();
+      return true;
+    }
+
+    async function playShotLetter() {
+      switchShot('shotLetter');
+      fitStage();
+      FX.setMode('celebrate');
+      fadeInBgMusic();
+
+      const txtTitle = document.getElementById('txtTitle');
+      const txtName = document.getElementById('txtName');
+      const divider = document.getElementById('letterDivider');
+      const txtBody = document.getElementById('txtBody');
+      const txtWish = document.getElementById('txtWish');
+      const portrait = document.getElementById('stagePortrait');
+      const goat = document.getElementById('stageGoat');
+      const actions = document.getElementById('letterActions');
+
+      txtTitle.textContent = '';
+      txtName.textContent = '';
+      txtBody.textContent = '';
+      txtWish.textContent = '';
+      divider.classList.remove('show');
+      portrait.classList.remove('in');
+      goat.classList.remove('in');
+      actions.classList.remove('show');
+
+      // Tự điều chỉnh cỡ chữ tên nếu tên quá dài
+      const nameStr = STATE.recipientName || 'NGUYỄN TRẦN ĐỨC HUY';
+      txtName.style.fontSize = nameStr.length > 26 ? '34px' : (nameStr.length > 20 ? '38px' : '42px');
+
+      const token = { aborted: false };
+      STATE.typingAbort = token;
+
+      // Hiện chân dung & chú dê mượt mà
+      setTimeout(() => { if (!token.aborted) portrait.classList.add('in'); }, 220);
+      setTimeout(() => { if (!token.aborted) goat.classList.add('in'); }, 450);
+
+      // Bắn 2 chùm pháo hoa mở màn
+      setTimeout(() => {
+        if (!token.aborted) {
+          FX.spawnFirework(window.innerWidth * 0.18, window.innerHeight * 0.24, 42);
+          FX.spawnFirework(window.innerWidth * 0.82, window.innerHeight * 0.22, 42);
+        }
+      }, 360);
+
+      await sleep(620);
+      if (token.aborted) return;
+
+      // 1. Gõ "THƯ CHÚC MỪNG"
+      if (!await typeInto(txtTitle, LETTER_CONTENT.title, 48, token, true)) return;
+      await sleep(260);
+
+      // 2. Gõ "[HỌ VÀ TÊN]"
+      if (!await typeInto(txtName, nameStr, 50, token, true)) return;
+      divider.classList.add('show');
+      FX.spawnFirework(window.innerWidth * 0.42, window.innerHeight * 0.20, 36);
+      await sleep(340);
+
+      // 3. Gõ nội dung chính
+      if (!await typeInto(txtBody, LETTER_CONTENT.body, 25, token, false)) return;
+      await sleep(280);
+
+      // 4. Gõ câu chúc kết
+      if (!await typeInto(txtWish, LETTER_CONTENT.wish, 28, token, true)) return;
+
+      // Màn pháo hoa kết rực rỡ + hiện thanh lưu ảnh / xem lại
+      FX.launchCelebrationSalvo();
+      actions.classList.add('show');
+    }
+
+    /* =====================================================================
+       7. XUẤT ẢNH KỶ NIỆM 1920x1080 PNG TRỰC TIẾP TỪ CANVAS
+       ===================================================================== */
+    function wrapLinesCanvas(ctx, text, maxWidth) {
+      const words = text.split(' ');
+      const lines = [];
+      let line = '';
+      for (const w of words) {
+        const test = line ? (line + ' ' + w) : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    async function downloadCardPng() {
+      try {
+        showToast('Đang xuất ảnh 1920×1080...');
+        const c = document.createElement('canvas');
+        c.width = 1920;
+        c.height = 1080;
+        const ctx = c.getContext('2d');
+
+        const bg = document.getElementById('stageBgImg');
+        const port = document.getElementById('stagePortrait');
+        const goat = document.getElementById('stageGoat');
+
+        ctx.drawImage(bg, 0, 0, 1920, 1080);
+
+        // Vẽ chữ y hệt bố cục trong khung
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const cx = 236 + 1045 / 2;
+
+        // 1. THƯ CHÚC MỪNG (linear top-to-bottom #FFDE59 -> #FF914D)
+        ctx.save();
+        ctx.shadowColor = 'rgba(72, 0, 0, 0.58)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 4;
+        ctx.font = '800 62px "UTM Kabel KT", "Paytone One", "Baloo 2", sans-serif';
+        const gTitle = ctx.createLinearGradient(0, 260, 0, 330);
+        gTitle.addColorStop(0, '#FFDE59');
+        gTitle.addColorStop(1, '#FF914D');
+        ctx.fillStyle = gTitle;
+        ctx.fillText(LETTER_CONTENT.title, cx, 300);
+        ctx.restore();
+
+        // 2. HỌ VÀ TÊN (radial center -> out #FFF9DB -> #FFE591)
+        const nameStr = STATE.recipientName || 'NGUYỄN TRẦN ĐỨC HUY';
+        const nameSize = nameStr.length > 26 ? 34 : (nameStr.length > 20 ? 38 : 42);
+        ctx.save();
+        ctx.shadowColor = 'rgba(68, 0, 0, 0.6)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 3;
+        ctx.font = `800 ${nameSize}px "UTM Aristote", "Be Vietnam Pro", sans-serif`;
+        const gName = ctx.createRadialGradient(cx, 372, 20, cx, 372, 340);
+        gName.addColorStop(0, '#FFF9DB');
+        gName.addColorStop(1, '#FFE591');
+        ctx.fillStyle = gName;
+        ctx.fillText(nameStr, cx, 372);
+        ctx.restore();
+
+        // Divider
+        const gDiv = ctx.createLinearGradient(cx - 210, 0, cx + 210, 0);
+        gDiv.addColorStop(0, 'rgba(255,229,145,0)');
+        gDiv.addColorStop(0.5, 'rgba(255,249,219,0.85)');
+        gDiv.addColorStop(1, 'rgba(255,229,145,0)');
+        ctx.fillStyle = gDiv;
+        ctx.fillRect(cx - 210, 408, 420, 2);
+
+        // 3. Nội dung chính
+        ctx.save();
+        ctx.shadowColor = 'rgba(68, 0, 0, 0.58)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+        ctx.font = '600 27px "SVN-Cookies", "SVN-Cookie", "Baloo 2", "Quicksand", sans-serif';
+        const gBody = ctx.createRadialGradient(cx, 520, 30, cx, 520, 460);
+        gBody.addColorStop(0, '#FFF9DB');
+        gBody.addColorStop(1, '#FFE591');
+        ctx.fillStyle = gBody;
+        const bodyLines = wrapLinesCanvas(ctx, LETTER_CONTENT.body, 950);
+        let y = 450;
+        for (const ln of bodyLines) {
+          ctx.fillText(ln, cx, y);
+          y += 41;
+        }
+        ctx.restore();
+
+        // 4. Câu chúc kết
+        ctx.save();
+        ctx.shadowColor = 'rgba(68, 0, 0, 0.62)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+        ctx.font = '700 28px "SVN-Cookie", "SVN-Cookies", "Baloo 2", "Quicksand", sans-serif';
+        const gWish = ctx.createRadialGradient(cx, y + 26, 20, cx, y + 26, 430);
+        gWish.addColorStop(0, '#FFF9DB');
+        gWish.addColorStop(1, '#FFE591');
+        ctx.fillStyle = gWish;
+        const wishLines = wrapLinesCanvas(ctx, LETTER_CONTENT.wish, 920);
+        let wy = y + 18;
+        for (const ln of wishLines) {
+          ctx.fillText(ln, cx, wy);
+          wy += 40;
+        }
+        ctx.restore();
+
+        // Portrait + XTN 2027
+        if (port && port.naturalWidth) {
+          const ph = 865;
+          const pw = Math.round(port.naturalWidth * (ph / port.naturalHeight));
+          ctx.drawImage(port, 1920 - pw - 22, 1080 - ph - 12, pw, ph);
+        }
+        // Goat mascot
+        if (goat && goat.naturalWidth) {
+          const gh = 395;
+          const gw = Math.round(goat.naturalWidth * (gh / goat.naturalHeight));
+          ctx.drawImage(goat, 38, 1080 - gh - 22, gw, gh);
+        }
+
+        const safeName = nameStr.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_');
+        const link = document.createElement('a');
+        link.download = `Thu_Chuc_Mung_${safeName || 'XTN2027'}.png`;
+        link.href = c.toDataURL('image/png');
+        link.click();
+        showToast('✅ Đã lưu ảnh Thư Chúc Mừng!');
+      } catch (err) {
+        showToast('Hãy mở qua link Vercel/GitHub để tải ảnh PNG trực tiếp!');
+      }
+    }
+
+    /* =====================================================================
+       8. SỰ KIỆN NÚT BẤM & BẢNG CÀI ĐẶT BTC
+       ===================================================================== */
+    document.getElementById('btnStartShow').addEventListener('click', startShow);
+    document.getElementById('inputRecipientName').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') startShow();
+    });
+    document.getElementById('btnReplay').addEventListener('click', () => {
+      cancelAllRunning();
+      playShotIntro();
+    });
+    document.getElementById('btnDownloadCard').addEventListener('click', downloadCardPng);
+
+    document.getElementById('btnMute').addEventListener('click', () => {
+      STATE.muted = !STATE.muted;
+      document.getElementById('btnMute').textContent = STATE.muted ? '🔇' : '🔊';
+      const vid = document.getElementById('introVideo');
+      const mus = document.getElementById('bgMusic');
+      if (vid) vid.muted = STATE.muted;
+      if (mus) {
+        if (STATE.muted) mus.pause();
+        else if (STATE.activeShot === 'shotLetter') mus.play().catch(() => {});
+      }
+      if (STATE.muted) SoundFX.stopDrone();
+    });
+
+    // Settings Modal
+    const modal = document.getElementById('settingsModal');
+    document.getElementById('btnSettings').addEventListener('click', () => {
+      modal.classList.add('open');
+      renderGeneratedLinks();
+    });
+    document.getElementById('btnCloseSettings').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.getElementById('cfgSeconds').addEventListener('change', (e) => {
+      STATE.countdownSec = parseInt(e.target.value, 10) || 10;
+      showToast(`Đã chỉnh đếm ngược ${STATE.countdownSec} giây`);
+    });
+
+    document.getElementById('cfgVideoFile').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      document.getElementById('introVideo').src = URL.createObjectURL(f);
+      showToast(`✅ Đã nạp video: ${f.name}`);
+    });
+
+    document.getElementById('cfgMusicFile').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      document.getElementById('bgMusic').src = URL.createObjectURL(f);
+      STATE.customMusicLoaded = true;
+      showToast(`🎵 Đã nạp nhạc nền: ${f.name}`);
+    });
+
+    document.getElementById('cfgFontFiles').addEventListener('change', async (e) => {
+      const files = [...(e.target.files || [])];
+      if (!files.length) return;
+      let loaded = 0;
+      for (const f of files) {
+        const lower = f.name.toLowerCase();
+        let fam = '';
+        if (lower.includes('kabel')) fam = 'UTM Kabel KT';
+        else if (lower.includes('aristote')) fam = 'UTM Aristote';
+        else if (lower.includes('cookie')) fam = 'SVN-Cookies';
+        if (!fam) continue;
+        try {
+          const buf = await f.arrayBuffer();
+          const ff = new FontFace(fam, buf);
+          await ff.load();
+          document.fonts.add(ff);
+          if (fam === 'SVN-Cookies') {
+            const ff2 = new FontFace('SVN-Cookie', buf);
+            await ff2.load();
+            document.fonts.add(ff2);
+          }
+          loaded++;
+        } catch (err) {}
+      }
+      showToast(loaded ? `✅ Đã nạp ${loaded} font chữ thành công!` : 'Đặt tên file có chứa chữ kabel / aristote / cookie nhé!');
+    });
+
+    function buildPersonalUrl(name) {
+      const base = window.location.href.split('?')[0];
+      return `${base}?ten=${encodeURIComponent(name.trim())}`;
+    }
+
+    function renderGeneratedLinks() {
+      const wrap = document.getElementById('generatedLinks');
+      const lines = (document.getElementById('cfgNameList').value || '')
+        .split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      wrap.innerHTML = '';
+      lines.forEach(name => {
+        const url = buildPersonalUrl(name);
+        const row = document.createElement('div');
+        row.className = 'link-row';
+        row.innerHTML = `
+          <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            <b>${name.replace(/</g,'&lt;')}</b>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="mini-btn btn-test-name">▶ Xem thử</button>
+            <button class="mini-btn btn-copy-link">📋 Copy link</button>
+          </div>
+        `;
+        row.querySelector('.btn-test-name').onclick = () => {
+          STATE.recipientName = name.toUpperCase();
+          STATE.hasUrlName = true;
+          document.getElementById('nameEntryWrap').classList.add('hidden');
+          modal.classList.remove('open');
+          startShow();
+        };
+        row.querySelector('.btn-copy-link').onclick = () => {
+          navigator.clipboard?.writeText(url).then(() => showToast(`📋 Đã copy link của ${name}!`)).catch(() => showToast(url));
+        };
+        wrap.appendChild(row);
+      });
+    }
+
+    document.getElementById('btnGenLinks').addEventListener('click', renderGeneratedLinks);
+    document.getElementById('btnCopyAllLinks').addEventListener('click', () => {
+      const lines = (document.getElementById('cfgNameList').value || '')
+        .split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const out = lines.map(n => `${n}: ${buildPersonalUrl(n)}`).join('\n');
+      navigator.clipboard?.writeText(out).then(() => showToast(`📋 Đã copy ${lines.length} link cá nhân!`)).catch(() => {});
+    });
+
+    initFromUrl();
+  </script>
+</body>
+</html>
