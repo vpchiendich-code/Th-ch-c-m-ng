@@ -5,21 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Thư Chúc Mừng • Ban Chỉ Huy Đội Hình Văn Phòng Chiến Dịch — XTN 2027</title>
 
-  <!-- Google Fonts dự phòng sát nét với UTM Kabel KT, UTM Aristote & SVN-Cookies -->
+  <!-- Google Fonts dự phòng sát nét với từng kiểu chữ (tách riêng Cookies và Cookie) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@600;700;800;900&family=Paytone+One&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&family=Charm:wght@400;700&family=Dancing+Script:wght@600;700&family=Paytone+One&display=swap" rel="stylesheet" />
 
   <style>
     /* =====================================================================
-       FONT CHÍNH THỨC (Tự nhận khi đặt file .ttf vào thư mục assets/fonts/)
+       4 BỘ FONT CHÍNH THỨC — TÁCH RIÊNG HOÀN TOÀN SVN-Cookies VÀ SVN-Cookie
+       (Đặt đúng 4 file vào thư mục assets/fonts/)
        ===================================================================== */
     @font-face {
       font-family: 'UTM Kabel KT';
       src: local('UTM Kabel KT'), local('UTMKabelKT'),
            url('./assets/fonts/UTM-Kabel-KT.ttf') format('truetype'),
            url('./assets/fonts/UTM Kabel KT.ttf') format('truetype'),
-           url('./assets/fonts/UTM-Kabel-KT.otf') format('opentype');
+           url('./assets/fonts/UTM-Kabel-KT.otf') format('opentype'),
+           url('./assets/fonts/UTM-Kabel-KT.woff2') format('woff2');
       font-display: swap;
     }
     @font-face {
@@ -27,35 +29,43 @@
       src: local('UTM Aristote'), local('UTMAristote'),
            url('./assets/fonts/UTM-Aristote.ttf') format('truetype'),
            url('./assets/fonts/UTM Aristote.ttf') format('truetype'),
-           url('./assets/fonts/UTM-Aristote.otf') format('opentype');
+           url('./assets/fonts/UTM-Aristote.otf') format('opentype'),
+           url('./assets/fonts/UTM-Aristote.woff2') format('woff2');
       font-display: swap;
     }
+    /* SVN-Cookies: Chữ dày, bo tròn vui tươi cho phần nội dung chính */
     @font-face {
       font-family: 'SVN-Cookies';
-      src: local('SVN-Cookies'), local('SVN-Cookie'), local('SVN Cookies'),
+      src: local('SVN-Cookies'), local('SVN Cookies'),
            url('./assets/fonts/SVN-Cookies.ttf') format('truetype'),
-           url('./assets/fonts/SVN-Cookie.ttf') format('truetype'),
            url('./assets/fonts/SVN Cookies.ttf') format('truetype'),
-           url('./assets/fonts/SVN-Cookies.otf') format('opentype');
+           url('./assets/fonts/SVN-Cookies.otf') format('opentype'),
+           url('./assets/fonts/SVN-Cookies.woff2') format('woff2');
       font-display: swap;
     }
+    /* SVN-Cookie: Chữ viết tay nét mảnh mềm mại cho câu chúc cuối */
     @font-face {
       font-family: 'SVN-Cookie';
-      src: local('SVN-Cookie'), local('SVN-Cookies'), local('SVN Cookies'),
+      src: local('SVN-Cookie'), local('SVN Cookie'),
            url('./assets/fonts/SVN-Cookie.ttf') format('truetype'),
-           url('./assets/fonts/SVN-Cookies.ttf') format('truetype'),
-           url('./assets/fonts/SVN-Cookie.otf') format('opentype');
+           url('./assets/fonts/SVN Cookie.ttf') format('truetype'),
+           url('./assets/fonts/SVN-Cookie.otf') format('opentype'),
+           url('./assets/fonts/SVN-Cookie.woff2') format('woff2');
       font-display: swap;
     }
 
     :root {
-      --crimson-dark: #420408;
+      --crimson-dark: #3b0307;
       --crimson-deep: #6b080e;
       --crimson-mid: #a90c14;
       --gold-1: #FFDE59;
       --gold-2: #FF914D;
       --cream-1: #FFF9DB;
       --cream-2: #FFE591;
+      --outline-cream: #FDF7D2;
+      --stage-w: 100vw;
+      --stage-h: 56.25vw;
+      --u: 1px;
     }
 
     * {
@@ -76,7 +86,7 @@
     }
 
     /* =====================================================================
-       CANVAS HIỆU ỨNG NỀN & PHÁO HOA (PHỦ TOÀN MÀN HÌNH)
+       CANVAS HIỆU ỨNG HẠT VÀNG & PHÁO HOA
        ===================================================================== */
     #fxCanvas {
       position: fixed;
@@ -87,7 +97,6 @@
       z-index: 40;
     }
 
-    /* Chớp sáng vàng chuyển cảnh 00 -> Thư Chúc Mừng */
     #flashOverlay {
       position: fixed;
       inset: 0;
@@ -103,7 +112,7 @@
     }
 
     /* =====================================================================
-       HỆ THỐNG 4 SHOT KHÔNG CUỘN TRANG
+       HỆ THỐNG 4 SHOT TOÀN MÀN HÌNH KHÔNG CUỘN TRANG
        ===================================================================== */
     .shot {
       position: fixed;
@@ -116,7 +125,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.72s;
       z-index: 10;
     }
     .shot.active {
@@ -127,82 +136,114 @@
     }
 
     /* =====================================================================
-       SHOT 1: MÀN HÌNH SẴN SÀNG (NGHỆ THUẬT & TRANG TRỌNG)
+       FOOTER XUYÊN SUỐT: Developed by Le Thanh Hai
+       ===================================================================== */
+    .site-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      z-index: 55;
+      text-align: center;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(255, 229, 145, 0.58);
+      pointer-events: none;
+      transition: opacity 0.4s, right 0.4s, left 0.4s, text-align 0.4s;
+    }
+    body.in-intro .site-footer {
+      opacity: 0;
+    }
+    body.in-letter .site-footer {
+      left: auto;
+      right: 18px;
+      bottom: 10px;
+      text-align: right;
+      font-size: 11px;
+      color: rgba(255, 249, 219, 0.55);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    /* =====================================================================
+       SHOT 1: MÀN HÌNH SẴN SÀNG (NỀN ĐỎ HOA VĂN SẠCH, KHÔNG LỘ LOGO NỀN)
        ===================================================================== */
     #shotReady {
-      background: radial-gradient(ellipse at 50% 42%, #8e0b12 0%, #4c0408 58%, #210104 100%);
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(164, 14, 22, 0.92) 0%, rgba(78, 4, 9, 0.97) 58%, #220104 100%);
       flex-direction: column;
-      padding: 24px;
+      padding: 24px 20px 44px;
       text-align: center;
     }
-    .ready-bg-blur {
+    /* Họa tiết gấm truyền thống tinh tế bằng SVG (100% sắc nét, không dùng bg.png mờ) */
+    .ready-pattern {
       position: absolute;
-      inset: -20px;
-      background-image: url('./assets/bg.jpg');
-      background-size: cover;
-      background-position: center;
-      opacity: 0.16;
-      filter: blur(8px) saturate(1.15);
+      inset: 0;
+      opacity: 0.14;
       pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23FFDE59' stroke-width='1.1'%3E%3Ccircle cx='48' cy='48' r='22'/%3E%3Ccircle cx='48' cy='48' r='34' stroke-dasharray='4 6'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='96' cy='0' r='22'/%3E%3Ccircle cx='0' cy='96' r='22'/%3E%3Ccircle cx='96' cy='96' r='22'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
     }
     .ready-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(255, 222, 89, 0.09) 0%, rgba(30, 1, 4, 0.78) 78%);
+      background: radial-gradient(circle at 50% 46%, rgba(255, 222, 89, 0.08) 0%, rgba(24, 1, 3, 0.72) 76%);
       pointer-events: none;
     }
     .ready-card {
       position: relative;
       z-index: 2;
-      max-width: 660px;
+      max-width: 650px;
       width: 100%;
-      padding: clamp(28px, 5vw, 48px) clamp(22px, 5vw, 44px);
+      padding: clamp(28px, 4.8vw, 44px) clamp(22px, 5vw, 44px);
       border-radius: 28px;
-      background: linear-gradient(160deg, rgba(112, 8, 14, 0.76) 0%, rgba(56, 3, 7, 0.88) 100%);
-      border: 1.5px solid rgba(255, 229, 145, 0.38);
+      background: linear-gradient(160deg, rgba(114, 8, 15, 0.80) 0%, rgba(56, 3, 7, 0.90) 100%);
+      border: 1.5px solid rgba(255, 229, 145, 0.40);
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(255, 222, 89, 0.08);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-    }
-    .ready-kicker {
-      display: inline-flex;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      padding: 7px 18px;
-      border-radius: 999px;
-      font-size: clamp(11px, 1.5vw, 13px);
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #FFE591;
-      background: rgba(255, 222, 89, 0.1);
-      border: 1px solid rgba(255, 222, 89, 0.34);
+    }
+    /* Cụm 5 logo của web chính thay cho dòng chữ kicker cũ */
+    .ready-logos {
+      display: block;
+      height: clamp(44px, 6.2vw, 62px);
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
       margin-bottom: 20px;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.42));
+      image-rendering: -webkit-optimize-contrast;
     }
     .ready-title {
       font-family: 'UTM Kabel KT', 'Paytone One', 'Baloo 2', sans-serif;
-      font-size: clamp(30px, 5.2vw, 52px);
+      font-size: clamp(32px, 5.4vw, 54px);
       line-height: 1.15;
       letter-spacing: 0.03em;
       background: linear-gradient(180deg, #FFDE59 0%, #FF914D 100%);
       -webkit-background-clip: text;
       background-clip: text;
+      -webkit-text-fill-color: transparent;
       color: transparent;
       filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .ready-subtitle {
-      font-family: 'SVN-Cookies', 'Baloo 2', 'Quicksand', sans-serif;
-      font-size: clamp(15px, 2.2vw, 19px);
-      line-height: 1.55;
+      font-family: 'SVN-Cookies', 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(16px, 2.3vw, 21px);
+      line-height: 1.45;
       color: #FFF3C4;
-      opacity: 0.92;
-      margin-bottom: 26px;
+      opacity: 0.95;
+      margin-bottom: 24px;
     }
     .name-entry-wrap {
-      margin: 0 auto 24px;
-      max-width: 440px;
-      text-align: left;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto 22px;
+      text-align: center;
     }
     .name-entry-wrap.hidden {
       display: none;
@@ -214,41 +255,65 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #FFE591;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       text-align: center;
     }
     .name-entry-input {
       width: 100%;
-      padding: 13px 18px;
+      padding: 14px 18px;
       border-radius: 14px;
-      border: 1.5px solid rgba(255, 229, 145, 0.45);
-      background: rgba(34, 2, 5, 0.6);
+      border: 1.5px solid rgba(255, 229, 145, 0.48);
+      background: rgba(34, 2, 5, 0.62);
       color: #FFF9DB;
       font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 16px;
       font-weight: 700;
       text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       outline: none;
+      user-select: text;
       transition: border-color 0.25s, box-shadow 0.25s;
     }
     .name-entry-input::placeholder {
-      color: rgba(255, 229, 145, 0.42);
+      color: rgba(255, 229, 145, 0.44);
       font-weight: 600;
     }
     .name-entry-input:focus {
       border-color: #FFDE59;
       box-shadow: 0 0 0 4px rgba(255, 222, 89, 0.18);
     }
+    .name-entry-input.invalid {
+      border-color: #FF6B6B;
+      box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.24);
+      animation: inputShake 0.42s ease;
+    }
+    @keyframes inputShake {
+      0%, 100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-6px); }
+      80%      { transform: translateX(6px); }
+    }
+    .name-error-msg {
+      min-height: 20px;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFD166;
+      opacity: 0;
+      transition: opacity 0.22s;
+    }
+    .name-error-msg.show {
+      opacity: 1;
+    }
 
+    /* Nút TÔI ĐÃ SẴN SÀNG căn giữa hoàn hảo tuyệt đối */
     .btn-ready {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 16px 40px;
+      padding: 16px 46px;
       border: none;
       border-radius: 999px;
       cursor: pointer;
@@ -256,9 +321,11 @@
       font-size: clamp(15px, 2vw, 18px);
       font-weight: 800;
       letter-spacing: 0.08em;
+      text-indent: 0.08em; /* bù letter-spacing ở ký tự cuối để căn giữa thị giác 100% */
+      text-align: center;
       text-transform: uppercase;
       color: #520509;
-      background: linear-gradient(180deg, #FFF3B0 0%, #FFDE59 45%, #FF914D 100%);
+      background: linear-gradient(180deg, #FFF3B0 0%, #FFDE59 46%, #FF914D 100%);
       box-shadow: 0 10px 34px rgba(255, 145, 77, 0.48), 0 0 0 2px rgba(255, 249, 219, 0.55) inset;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
       overflow: hidden;
@@ -285,17 +352,12 @@
       0%, 55% { left: -60%; }
       100% { left: 135%; }
     }
-    .ready-hint {
-      margin-top: 16px;
-      font-size: 12.5px;
-      color: rgba(255, 229, 145, 0.68);
-    }
 
     /* =====================================================================
-       SHOT 2: VIDEO INTRO 10 GIÂY
+       SHOT 2: VIDEO INTRO 10 GIÂY (LUÔN BẬT TIẾNG)
        ===================================================================== */
     #shotIntro {
-      background: #140103;
+      background: #0d0002;
     }
     #introVideo {
       width: 100%;
@@ -383,6 +445,7 @@
       background: radial-gradient(circle at center, #780910 0%, #370206 58%, #150002 100%);
       flex-direction: column;
       gap: 24px;
+      padding-bottom: 26px;
     }
     .cd-pulse-bg {
       position: absolute;
@@ -408,8 +471,8 @@
     .cd-ring-wrap {
       position: relative;
       z-index: 2;
-      width: min(58vw, 58vh, 330px);
-      height: min(58vw, 58vh, 330px);
+      width: min(56vw, 56vh, 330px);
+      height: min(56vw, 56vh, 330px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -461,9 +524,9 @@
       background: linear-gradient(180deg, #FFF9DB 0%, #FFDE59 50%, #FF914D 100%);
       -webkit-background-clip: text;
       background-clip: text;
+      -webkit-text-fill-color: transparent;
       color: transparent;
       filter: drop-shadow(0 6px 22px rgba(255, 145, 77, 0.6));
-      transform: scale(1);
     }
     .cd-number.pop {
       animation: cdPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -479,109 +542,106 @@
     .cd-sub {
       position: relative;
       z-index: 2;
-      font-family: 'SVN-Cookies', 'Baloo 2', sans-serif;
-      font-size: clamp(15px, 2vw, 20px);
-      color: rgba(255, 249, 219, 0.82);
+      font-family: 'SVN-Cookies', 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(16px, 2.2vw, 22px);
+      color: rgba(255, 249, 219, 0.90);
       letter-spacing: 0.04em;
     }
 
     /* =====================================================================
-       SHOT 4: THIỆP THƯ CHÚC MỪNG 1920x1080 (TỰ CO GIÃN KHÍT MỌI MÀN HÌNH)
+       SHOT 4: THIỆP THƯ CHÚC MỪNG 16:9 NATIVE RETINA (KHÔNG BLUR SCALE)
+       BÁM SÁT TỪNG PIXEL BỐ CỤC CANVA GỐC (1920x1080 -> đơn vị --u)
        ===================================================================== */
     #shotLetter {
-      background: radial-gradient(ellipse at center, #6c080e 0%, #260104 82%);
+      background: radial-gradient(ellipse at center, #6c080e 0%, #240104 84%);
     }
     .stage-viewport {
       position: relative;
-      width: 1920px;
-      height: 1080px;
-      transform-origin: center center;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72), 0 0 0 2px rgba(255, 229, 145, 0.22);
-      border-radius: 6px;
+      width: var(--stage-w);
+      height: var(--stage-h);
       overflow: hidden;
       background: #9f0b11;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72), 0 0 0 1.5px rgba(255, 229, 145, 0.22);
       flex-shrink: 0;
     }
 
-    /* Lớp 1: Nền thiệp đỏ 1920x1080 gốc */
+    /* Lớp 1: Ảnh nền lossless bg.png render trực tiếp ở độ phân giải Retina gốc */
     .stage-bg {
       position: absolute;
       inset: 0;
-      width: 1920px;
-      height: 1080px;
-      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
       pointer-events: none;
       z-index: 1;
+      image-rendering: -webkit-optimize-contrast;
     }
 
-    /* Lớp ánh sáng mềm sau khung nội dung */
-    .stage-glow {
+    /* Lớp 2: Vùng chữ chính xác từng tọa độ theo bản Canva gốc */
+    /* 2.1. TIÊU ĐỀ "THƯ CHÚC MỪNG": UTM Kabel KT, #FFDE59 -> #FF914D, VIỀN NGOÀI #FDF7D2 CỠ 40 */
+    .canva-title-box {
       position: absolute;
-      left: 208px;
-      top: 216px;
-      width: 1101px;
-      height: 546px;
-      border-radius: 42px;
-      background: radial-gradient(ellipse at 50% 48%, rgba(92, 3, 7, 0.36) 0%, rgba(72, 2, 6, 0.16) 70%, transparent 100%);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* Lớp 2: Khung chữ chạy từng ký tự (nằm gọn tuyệt đối trong viền vàng x:208..1309, y:216..762) */
-    .letter-box {
-      position: absolute;
-      left: 236px;
-      top: 232px;
-      width: 1045px;
-      height: 514px;
+      left: calc(var(--u) * 208);
+      top: calc(var(--u) * 260);
+      width: calc(var(--u) * 1101);
       z-index: 10;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 12px 24px;
-      gap: 14px;
-    }
-
-    /* 1. TIÊU ĐỀ: THƯ CHÚC MỪNG — UTM KABEL KT, #FFDE59 -> #FF914D (trên -> dưới) */
-    .letter-title-wrap {
-      filter: drop-shadow(0 4px 8px rgba(72, 0, 0, 0.58));
-      min-height: 74px;
-      display: flex;
       align-items: center;
-      justify-content: center;
     }
-    .letter-title {
+    .title-layered {
+      position: relative;
+      display: inline-block;
       font-family: 'UTM Kabel KT', 'Paytone One', 'Baloo 2', sans-serif;
-      font-size: 62px;
+      font-size: calc(var(--u) * 76);
       font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: 0.04em;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
+      white-space: nowrap;
+      filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 7) rgba(72, 0, 0, 0.45));
+    }
+    /* Lớp dưới tạo viền ngoài #FDF7D2 cỡ 40 (không ăn lẹm vào phần gradient bên trong) */
+    .title-stroke-layer {
+      color: #FDF7D2;
+      -webkit-text-stroke: calc(var(--u) * 7.2) #FDF7D2;
+      paint-order: stroke fill;
+      text-shadow:
+        calc(var(--u) * 1.5) 0 0 #FDF7D2,
+        calc(var(--u) * -1.5) 0 0 #FDF7D2,
+        0 calc(var(--u) * 1.5) 0 #FDF7D2,
+        0 calc(var(--u) * -1.5) 0 #FDF7D2;
+    }
+    /* Lớp trên phủ gradient #FFDE59 -> #FF914D từ trên xuống dưới */
+    .title-fill-layer {
+      position: absolute;
+      inset: 0;
       background: linear-gradient(180deg, #FFDE59 0%, #FF914D 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
+      pointer-events: none;
     }
 
-    /* 2. HỌ VÀ TÊN — UTM ARISTOTE, #FFF9DB -> #FFE591 (trung tâm -> ngoài) */
-    .letter-name-wrap {
-      filter: drop-shadow(0 3px 7px rgba(68, 0, 0, 0.6));
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      max-width: 980px;
+    /* 2.2. HỌ VÀ TÊN: UTM Aristote (Title Case đúng chuẩn Canva), loang trung tâm #FFF9DB -> #FFE591 */
+    .canva-name-box {
+      position: absolute;
+      left: calc(var(--u) * 208);
+      top: calc(var(--u) * 366);
+      width: calc(var(--u) * 1101);
+      z-index: 10;
+      text-align: center;
+      filter: drop-shadow(0 calc(var(--u) * 2.5) calc(var(--u) * 6) rgba(68, 0, 0, 0.55));
     }
     .letter-name {
-      font-family: 'UTM Aristote', 'Be Vietnam Pro', sans-serif;
-      font-size: 40px;
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      display: inline-block;
+      font-family: 'UTM Aristote', 'Charm', 'Dancing Script', cursive;
+      font-size: calc(var(--u) * 50);
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: 0.02em;
+      text-transform: none;
       background: radial-gradient(ellipse at center, #FFF9DB 0%, #FFE591 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -589,33 +649,23 @@
       color: transparent;
     }
 
-    /* Đường kẻ hoa văn mảnh giữa tên và nội dung */
-    .letter-divider {
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent 0%, #FFE591 25%, #FFF9DB 50%, #FFE591 75%, transparent 100%);
-      opacity: 0;
-      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s;
-      margin: -2px 0 2px;
-    }
-    .letter-divider.show {
-      width: 420px;
-      opacity: 0.85;
-    }
-
-    /* 3. NỘI DUNG CHÍNH — SVN-COOKIES, #FFF9DB -> #FFE591 (trung tâm -> ngoài) */
-    .letter-body-wrap {
-      filter: drop-shadow(0 2px 5px rgba(68, 0, 0, 0.58));
-      width: 100%;
-      max-width: 970px;
-      min-height: 162px;
+    /* 2.3. NỘI DUNG CHÍNH: SVN-Cookies (căn đều justify, dòng cuối căn trái y hệt Canva!) */
+    .canva-body-box {
+      position: absolute;
+      left: calc(var(--u) * 252);
+      top: calc(var(--u) * 444);
+      width: calc(var(--u) * 1010);
+      z-index: 10;
+      filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 5) rgba(68, 0, 0, 0.52));
     }
     .letter-body {
-      font-family: 'SVN-Cookies', 'SVN-Cookie', 'Baloo 2', 'Quicksand', sans-serif;
-      font-size: 27px;
+      font-family: 'SVN-Cookies', 'Baloo 2', sans-serif;
+      font-size: calc(var(--u) * 28.5);
       font-weight: 600;
-      line-height: 1.48;
-      letter-spacing: 0.01em;
+      line-height: calc(var(--u) * 41.5);
+      letter-spacing: 0.005em;
+      text-align: justify;
+      text-align-last: left;
       background: radial-gradient(ellipse at center, #FFF9DB 0%, #FFE591 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -623,19 +673,23 @@
       color: transparent;
     }
 
-    /* 4. CÂU CHÚC KẾT — SVN-COOKIE, #FFF9DB -> #FFE591 (trung tâm -> ngoài) */
-    .letter-wish-wrap {
-      filter: drop-shadow(0 2px 6px rgba(68, 0, 0, 0.62));
-      width: 100%;
-      max-width: 940px;
-      min-height: 54px;
-      margin-top: 2px;
+    /* 2.4. CÂU CHÚC CUỐI: SVN-Cookie (viết tay nét mảnh riêng biệt, 1 dòng gọn bên phải chú dê!) */
+    .canva-wish-box {
+      position: absolute;
+      left: calc(var(--u) * 376);
+      top: calc(var(--u) * 680);
+      width: calc(var(--u) * 886);
+      z-index: 10;
+      text-align: left;
+      filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 5) rgba(68, 0, 0, 0.56));
     }
     .letter-wish {
-      font-family: 'SVN-Cookie', 'SVN-Cookies', 'Baloo 2', 'Quicksand', sans-serif;
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.4;
+      display: inline-block;
+      font-family: 'SVN-Cookie', 'Charm', 'Dancing Script', cursive;
+      font-size: calc(var(--u) * 32.5);
+      font-weight: 400;
+      line-height: 1.25;
+      white-space: nowrap;
       background: radial-gradient(ellipse at center, #FFF9DB 0%, #FFE591 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -646,10 +700,10 @@
     /* Con trỏ gõ chữ lấp lánh */
     .typing-caret {
       display: inline-block;
-      width: 3px;
-      height: 0.9em;
+      width: calc(var(--u) * 3);
+      height: 0.88em;
       background: #FFDE59;
-      margin-left: 4px;
+      margin-left: calc(var(--u) * 4);
       vertical-align: -0.08em;
       border-radius: 2px;
       box-shadow: 0 0 10px #FFDE59;
@@ -660,18 +714,19 @@
       51%, 100% { opacity: 0; }
     }
 
-    /* Lớp 3: Chân dung + Cụm XTN VPCD 2027 bên phải */
+    /* Lớp 3: Chân dung + Cụm XTN VPCD 2027 bên phải (đúng vị trí Canva) */
     .stage-portrait {
       position: absolute;
-      right: 22px;
-      bottom: 12px;
-      height: 865px;
+      right: calc(var(--u) * 42);
+      bottom: calc(var(--u) * 0);
+      height: calc(var(--u) * 870);
       width: auto;
       z-index: 14;
       pointer-events: none;
       opacity: 0;
-      transform: translateY(55px) scale(0.95);
-      filter: drop-shadow(0 12px 24px rgba(80, 0, 0, 0.36));
+      transform: translateY(calc(var(--u) * 52)) scale(0.95);
+      filter: drop-shadow(0 calc(var(--u) * 10) calc(var(--u) * 20) rgba(80, 0, 0, 0.34));
+      image-rendering: -webkit-optimize-contrast;
       transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .stage-portrait.in {
@@ -679,18 +734,19 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Lớp 4: Linh vật dê cầm loa bên dưới trái */
+    /* Lớp 4: Linh vật dê cầm loa góc dưới trái (đúng vị trí Canva) */
     .stage-goat {
       position: absolute;
-      left: 38px;
-      bottom: 22px;
-      height: 395px;
+      left: calc(var(--u) * 14);
+      bottom: calc(var(--u) * 24);
+      height: calc(var(--u) * 432);
       width: auto;
       z-index: 15;
       pointer-events: none;
       opacity: 0;
-      transform: translate(-50px, 45px) scale(0.75) rotate(-8deg);
-      filter: drop-shadow(0 10px 18px rgba(105, 8, 12, 0.34));
+      transform: translate(calc(var(--u) * -48), calc(var(--u) * 42)) scale(0.76) rotate(-8deg);
+      filter: drop-shadow(0 calc(var(--u) * 10) calc(var(--u) * 16) rgba(105, 8, 12, 0.34));
+      image-rendering: -webkit-optimize-contrast;
       transition: opacity 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .stage-goat.in {
@@ -700,43 +756,13 @@
     }
     @keyframes goatFloat {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      50%      { transform: translateY(-9px) rotate(1.8deg); }
+      50%      { transform: translateY(calc(var(--u) * -8)) rotate(1.6deg); }
     }
 
-    /* =====================================================================
-       THANH ĐIỀU KHIỂN TINH TẾ Ở GÓC MÀN HÌNH
-       ===================================================================== */
-    .top-tools {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 60;
-      display: flex;
-      gap: 8px;
-    }
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 229, 145, 0.35);
-      background: rgba(34, 2, 5, 0.58);
-      color: #FFE591;
-      font-size: 17px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(8px);
-      transition: background 0.2s, transform 0.15s;
-    }
-    .icon-btn:hover {
-      background: rgba(128, 10, 18, 0.88);
-      transform: scale(1.06);
-    }
-
+    /* Thanh nút cuối màn hình Thư Chúc Mừng */
     .letter-actions {
       position: fixed;
-      bottom: 18px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       z-index: 60;
@@ -754,23 +780,24 @@
       transform: translateX(-50%) translateY(0);
     }
     .pill-btn {
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
       border: 1px solid rgba(255, 229, 145, 0.45);
-      background: rgba(45, 3, 7, 0.78);
+      background: rgba(45, 3, 7, 0.82);
       color: #FFF9DB;
       font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(10px);
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
       transition: background 0.2s, transform 0.15s;
     }
     .pill-btn:hover {
-      background: rgba(145, 12, 20, 0.92);
+      background: rgba(145, 12, 20, 0.94);
       transform: translateY(-1px);
     }
     .pill-btn.primary {
@@ -779,118 +806,13 @@
       border-color: #FFF9DB;
     }
 
-    /* =====================================================================
-       MODAL CÀI ĐẶT & TẠO LINK GỬI RIÊNG (DÀNH CHO BTC)
-       ===================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: rgba(15, 0, 2, 0.76);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-panel {
-      width: 100%;
-      max-width: 580px;
-      max-height: 88dvh;
-      overflow-y: auto;
-      background: #2b0408;
-      border: 1.5px solid rgba(255, 229, 145, 0.38);
-      border-radius: 22px;
-      padding: 24px;
-      color: #FFF9DB;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
-      user-select: text;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 229, 145, 0.2);
-    }
-    .modal-head h2 {
-      font-size: 18px;
-      color: #FFDE59;
-    }
-    .cfg-group {
-      margin-bottom: 14px;
-    }
-    .cfg-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #FFE591;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .cfg-input, .cfg-textarea, .cfg-select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 229, 145, 0.3);
-      background: rgba(0, 0, 0, 0.35);
-      color: #FFF9DB;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 13.5px;
-      outline: none;
-    }
-    .cfg-textarea {
-      resize: vertical;
-      min-height: 92px;
-    }
-    .cfg-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .link-list {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .link-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: rgba(255, 222, 89, 0.08);
-      border: 1px solid rgba(255, 222, 89, 0.2);
-      font-size: 13px;
-    }
-    .link-row b { color: #FFDE59; }
-    .mini-btn {
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 222, 89, 0.45);
-      background: rgba(255, 222, 89, 0.16);
-      color: #FFF9DB;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .mini-btn:hover { background: rgba(255, 222, 89, 0.32); }
-
     .toast-bar {
       position: fixed;
       top: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
       z-index: 120;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
       background: rgba(255, 222, 89, 0.96);
       color: #4a0408;
@@ -905,10 +827,6 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    @media (max-width: 640px) {
-      .cfg-grid-2 { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 <body>
@@ -918,41 +836,32 @@
   <div id="flashOverlay"></div>
   <div id="toastBar" class="toast-bar"></div>
 
-  <!-- Nhạc nền (tự nạp ./assets/music.mp3 khi có file) -->
+  <!-- Nhạc nền khi mở Thư Chúc Mừng (luôn bật âm thanh) -->
   <audio id="bgMusic" src="./assets/music.mp3" loop preload="auto"></audio>
 
-  <!-- Nút góc trên phải -->
-  <div class="top-tools">
-    <button id="btnMute" class="icon-btn" title="Bật / Tắt âm thanh">🔊</button>
-    <button id="btnSettings" class="icon-btn" title="Cài đặt & Tạo link gửi riêng">⚙️</button>
-  </div>
-
   <!-- ===================================================================
-       SHOT 1: MÀN HÌNH SẴN SÀNG
+       SHOT 1: MÀN HÌNH SẴN SÀNG (XÁC THỰC ĐÚNG 6 TÊN BAN CHỈ HUY)
        =================================================================== -->
   <section id="shotReady" class="shot active">
-    <div class="ready-bg-blur"></div>
+    <div class="ready-pattern"></div>
     <div class="ready-vignette"></div>
     <div class="ready-card">
-      <div class="ready-kicker">✨ XUÂN TÌNH NGUYỆN 2027 • VĂN PHÒNG CHIẾN DỊCH</div>
+      <img class="ready-logos" src="./assets/logos.png" alt="Cụm logo Chiến dịch Xuân Tình Nguyện 2027" />
       <h1 class="ready-title">CÔNG BỐ KẾT QUẢ</h1>
-      <p class="ready-subtitle" id="readySubtitle">
-        Một bức thư chúc mừng đặc biệt đang chờ được mở ra.<br />
-        Hãy bật loa và nhấn nút bên dưới khi bạn đã sẵn sàng!
-      </p>
+      <p class="ready-subtitle">Liệu bạn đã sẵn sàng chưa?</p>
 
       <div id="nameEntryWrap" class="name-entry-wrap">
-        <label class="name-entry-label" for="inputRecipientName">Họ và tên người nhận thư</label>
-        <input id="inputRecipientName" class="name-entry-input" type="text" placeholder="VD: NGUYỄN TRẦN ĐỨC HUY" autocomplete="off" />
+        <label class="name-entry-label" for="inputRecipientName">Nhập họ và tên của bạn</label>
+        <input id="inputRecipientName" class="name-entry-input" type="text" placeholder="LÊ THANH HẢI" autocomplete="off" />
+        <div id="nameErrorMsg" class="name-error-msg"></div>
       </div>
 
-      <button id="btnStartShow" class="btn-ready">✨ TÔI ĐÃ SẴN SÀNG</button>
-      <div class="ready-hint">🔊 Khuyến khích mở âm lượng để trải nghiệm trọn vẹn</div>
+      <button id="btnStartShow" class="btn-ready" type="button">TÔI ĐÃ SẴN SÀNG</button>
     </div>
   </section>
 
   <!-- ===================================================================
-       SHOT 2: VIDEO INTRO 10 GIÂY
+       SHOT 2: VIDEO INTRO 10 GIÂY (LUÔN PHÁT CÓ TIẾNG)
        =================================================================== -->
   <section id="shotIntro" class="shot">
     <video id="introVideo" playsinline webkit-playsinline preload="auto" src="./assets/intro.mp4"></video>
@@ -961,7 +870,7 @@
       <div class="fb-line-2">XUÂN TÌNH NGUYỆN 2027</div>
       <div class="fb-line-3">ĐỘI HÌNH VĂN PHÒNG CHIẾN DỊCH</div>
     </div>
-    <button id="btnSkipIntro" class="btn-skip-intro">Bỏ qua Intro ›</button>
+    <button id="btnSkipIntro" class="btn-skip-intro" type="button">Bỏ qua Intro ›</button>
   </section>
 
   <!-- ===================================================================
@@ -988,105 +897,67 @@
       </svg>
       <div id="cdNumber" class="cd-number">10</div>
     </div>
-    <div class="cd-sub">Đội hình Văn phòng Chiến dịch • Xuân Tình Nguyện 2027</div>
+    <div class="cd-sub">Đội hình Văn phòng Chiến dịch</div>
   </section>
 
   <!-- ===================================================================
-       SHOT 4: THIỆP THƯ CHÚC MỪNG 16:9 CHẠY TỪNG CHỮ MỘT
+       SHOT 4: THIỆP THƯ CHÚC MỪNG 16:9 NATIVE RETINA CHẠY TỪNG CHỮ MỘT
        =================================================================== -->
   <section id="shotLetter" class="shot">
     <div id="stageViewport" class="stage-viewport">
-      <img id="stageBgImg" class="stage-bg" src="./assets/bg.jpg" alt="Nền Thư Chúc Mừng" />
-      <div class="stage-glow"></div>
+      <img id="stageBgImg" class="stage-bg" src="./assets/bg.png" alt="Nền Thư Chúc Mừng" />
 
-      <!-- Khung chạy chữ nằm chính giữa khung viền vàng -->
-      <div class="letter-box">
-        <div class="letter-title-wrap">
-          <div id="txtTitle" class="letter-title"></div>
+      <!-- 1. THƯ CHÚC MỪNG (2 lớp: lớp viền ngoài #FDF7D2 cỡ 40 + lớp gradient #FFDE59 -> #FF914D) -->
+      <div class="canva-title-box">
+        <div class="title-layered">
+          <span id="txtTitleStroke" class="title-stroke-layer" aria-hidden="true"></span>
+          <span id="txtTitleFill" class="title-fill-layer"></span>
         </div>
-        <div class="letter-name-wrap">
-          <div id="txtName" class="letter-name"></div>
-        </div>
-        <div id="letterDivider" class="letter-divider"></div>
-        <div class="letter-body-wrap">
-          <div id="txtBody" class="letter-body"></div>
-        </div>
-        <div class="letter-wish-wrap">
-          <div id="txtWish" class="letter-wish"></div>
-        </div>
+      </div>
+
+      <!-- 2. HỌ VÀ TÊN (UTM Aristote, Title Case chuẩn Canva) -->
+      <div class="canva-name-box">
+        <div id="txtName" class="letter-name"></div>
+      </div>
+
+      <!-- 3. NỘI DUNG CHÍNH (SVN-Cookies, căn đều 2 bên giống Canva) -->
+      <div class="canva-body-box">
+        <div id="txtBody" class="letter-body"></div>
+      </div>
+
+      <!-- 4. CÂU CHÚC CUỐI (SVN-Cookie, kiểu chữ viết tay riêng biệt 1 dòng) -->
+      <div class="canva-wish-box">
+        <div id="txtWish" class="letter-wish"></div>
       </div>
 
       <!-- Chân dung + cụm XTN VPCD 2027 -->
       <img id="stagePortrait" class="stage-portrait" src="./assets/portrait_xtn.png" alt="Ban Chỉ huy Đội hình Văn phòng Chiến dịch" />
 
       <!-- Linh vật dê cầm loa -->
-      <img id="stageGoat" class="stage-goat" src="./assets/mascot_goat.PNG" alt="Linh vật Đội hình Văn phòng Chiến dịch" />
+      <img id="stageGoat" class="stage-goat" src="./assets/mascot_goat.png" alt="Linh vật Đội hình Văn phòng Chiến dịch" />
     </div>
 
     <div id="letterActions" class="letter-actions">
-      <button id="btnReplay" class="pill-btn">🔄 Xem lại từ đầu</button>
-      <button id="btnDownloadCard" class="pill-btn primary">📸 Lưu ảnh Thư Chúc Mừng (PNG)</button>
+      <button id="btnReplay" class="pill-btn" type="button">🔄 Xem lại từ đầu</button>
+      <button id="btnDownloadCard" class="pill-btn primary" type="button">📸 Lưu ảnh (PNG)</button>
     </div>
   </section>
 
-  <!-- ===================================================================
-       MODAL CÀI ĐẶT & TẠO LINK GỬI RIÊNG (BTC)
-       =================================================================== -->
-  <div id="settingsModal" class="modal-backdrop">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <h2>⚙️ Cài đặt & Tạo link gửi riêng từng người</h2>
-        <button id="btnCloseSettings" class="mini-btn">Đóng ✕</button>
-      </div>
-
-      <div class="cfg-grid-2">
-        <div class="cfg-group">
-          <label>Thời gian đếm ngược</label>
-          <select id="cfgSeconds" class="cfg-select">
-            <option value="10" selected>10 giây (mặc định)</option>
-            <option value="5">5 giây (nhanh)</option>
-            <option value="15">15 giây</option>
-            <option value="30">30 giây</option>
-          </select>
-        </div>
-        <div class="cfg-group">
-          <label>Thử file Video Intro (.mp4)</label>
-          <input id="cfgVideoFile" class="cfg-input" type="file" accept="video/*" />
-        </div>
-      </div>
-
-      <div class="cfg-grid-2">
-        <div class="cfg-group">
-          <label>Thử file Nhạc nền (.mp3)</label>
-          <input id="cfgMusicFile" class="cfg-input" type="file" accept="audio/*" />
-        </div>
-        <div class="cfg-group">
-          <label>Thử nạp Font .ttf/.otf (chọn nhiều)</label>
-          <input id="cfgFontFiles" class="cfg-input" type="file" accept=".ttf,.otf,.woff,.woff2" multiple />
-        </div>
-      </div>
-
-      <div class="cfg-group">
-        <label>Tạo link cá nhân hóa (mỗi dòng 1 Họ và Tên)</label>
-        <textarea id="cfgNameList" class="cfg-textarea">LÊ THANH HẢI
-NGUYỄN TRẦN ĐỨC HUY
-TÂN
-MẪN
-DƯƠNG
-NHƯ</textarea>
-        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btnGenLinks" class="mini-btn">🔗 Tạo danh sách link</button>
-          <button id="btnCopyAllLinks" class="mini-btn">📋 Copy toàn bộ link</button>
-        </div>
-        <div id="generatedLinks" class="link-list"></div>
-      </div>
-    </div>
-  </div>
+  <footer class="site-footer">Developed by Le Thanh Hai</footer>
 
   <script>
     /* =====================================================================
-       1. NỘI DUNG THƯ CỐ ĐỊNH (CHỈ ĐỔI HỌ VÀ TÊN)
+       1. DANH SÁCH 6 THÀNH VIÊN CỐ ĐỊNH & NỘI DUNG THƯ
        ===================================================================== */
+    const APPROVED_RECIPIENTS = [
+      'Lê Thanh Hải',
+      'Vũ Nhật Tân',
+      'Trương Đình Mẫn',
+      'Nguyễn Trần Đức Huy',
+      'Vũ Nguyễn Thuỳ Dương',
+      'Nguyễn Hồ Thuỳ Dương'
+    ];
+
     const LETTER_CONTENT = {
       title: 'THƯ CHÚC MỪNG',
       body: 'Chúc mừng bạn đã chính thức được tin tưởng giao trọng trách trở thành Ban Chỉ huy Đội hình Văn phòng Chiến dịch! Một trọng trách mới, một hành trình mới và những cơ hội mới để tỏa sáng! Đây chính là sự ghi nhận xứng đáng cho tinh thần trách nhiệm, sự nhiệt huyết và những nỗ lực không ngừng của bạn.',
@@ -1095,37 +966,74 @@ NHƯ</textarea>
 
     const STATE = {
       recipientName: '',
-      hasUrlName: false,
+      hasValidUrlName: false,
       countdownSec: 10,
-      muted: false,
       activeShot: 'shotReady',
       typingAbort: null,
       cdTimer: null,
-      fallbackIntroTimer: null,
-      customMusicLoaded: false
+      fallbackIntroTimer: null
     };
 
-    /* =====================================================================
-       2. ĐỌC TÊN TỪ URL (?ten=... hoặc ?name=...)
-       ===================================================================== */
+    /* Chuẩn hóa chuỗi tiếng Việt để so khớp chính xác (chấp nhận cả gõ hoa/thường & vị trí dấu ùy/uỳ) */
+    function normalizeVN(str) {
+      return String(str || '')
+        .normalize('NFC')
+        .trim()
+        .replace(/\s+/g, ' ')
+        .toLowerCase()
+        .replace(/ùy/g, 'uỳ')
+        .replace(/úy/g, 'uý')
+        .replace(/ủy/g, 'uỷ')
+        .replace(/ũy/g, 'uỹ')
+        .replace(/ụy/g, 'uỵ')
+        .replace(/òa/g, 'oà')
+        .replace(/óa/g, 'oá')
+        .replace(/ỏa/g, 'oả')
+        .replace(/õa/g, 'oã')
+        .replace(/ọa/g, 'oạ')
+        .replace(/òe/g, 'oè')
+        .replace(/óe/g, 'oé');
+    }
+
+    function findApprovedRecipient(rawInput) {
+      const target = normalizeVN(rawInput);
+      if (!target) return null;
+      for (const official of APPROVED_RECIPIENTS) {
+        if (normalizeVN(official) === target) return official;
+      }
+      return null;
+    }
+
+    function showNameError(msg) {
+      const inp = document.getElementById('inputRecipientName');
+      const err = document.getElementById('nameErrorMsg');
+      err.textContent = msg;
+      err.classList.add('show');
+      inp.classList.remove('invalid');
+      void inp.offsetWidth;
+      inp.classList.add('invalid');
+      inp.focus();
+    }
+
+    function clearNameError() {
+      const inp = document.getElementById('inputRecipientName');
+      const err = document.getElementById('nameErrorMsg');
+      inp.classList.remove('invalid');
+      err.classList.remove('show');
+    }
+
     function initFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const urlTen = (params.get('ten') || params.get('name') || '').trim();
-      const urlSec = parseInt(params.get('s') || params.get('sec') || '10', 10);
-      if (!isNaN(urlSec) && urlSec >= 3 && urlSec <= 60) {
-        STATE.countdownSec = urlSec;
-        const sel = document.getElementById('cfgSeconds');
-        if (sel) sel.value = String(urlSec);
-      }
-
+      const matched = findApprovedRecipient(urlTen);
       const nameWrap = document.getElementById('nameEntryWrap');
       const nameInp = document.getElementById('inputRecipientName');
-      if (urlTen) {
-        STATE.recipientName = urlTen.toUpperCase();
-        STATE.hasUrlName = true;
+      if (matched) {
+        STATE.recipientName = matched;
+        STATE.hasValidUrlName = true;
         nameWrap.classList.add('hidden');
       } else {
-        STATE.hasUrlName = false;
+        STATE.hasValidUrlName = false;
         nameWrap.classList.remove('hidden');
         nameInp.value = '';
       }
@@ -1140,21 +1048,22 @@ NHƯ</textarea>
     }
 
     /* =====================================================================
-       3. CO GIÃN KHUNG 1920x1080 VỪA KHÍT MỌI MÀN HÌNH (KHÔNG CUỘN)
+       2. CO GIÃN NATIVE RETINA 16:9 (KHÔNG DÙNG TRANSFORM SCALE GÂY MỜ)
        ===================================================================== */
     function fitStage() {
-      const stage = document.getElementById('stageViewport');
-      if (!stage) return;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const scale = Math.min(vw / 1920, vh / 1080);
-      stage.style.transform = `scale(${scale})`;
+      const root = document.documentElement;
+      root.style.setProperty('--stage-w', `${1920 * scale}px`);
+      root.style.setProperty('--stage-h', `${1080 * scale}px`);
+      root.style.setProperty('--u', `${scale}px`);
     }
     window.addEventListener('resize', fitStage);
     fitStage();
 
     /* =====================================================================
-       4. BỘ TỔNG HỢP ÂM THANH KỊCH TÍNH (WEB AUDIO API) + NHẠC NỀN MP3
+       3. HỆ THỐNG ÂM THANH LUÔN BẬT (WEB AUDIO API + VIDEO AUDIO + MP3)
        ===================================================================== */
     const SoundFX = (() => {
       let ctx = null;
@@ -1172,7 +1081,6 @@ NHƯ</textarea>
       }
 
       function startCountdownDrone(totalSec) {
-        if (STATE.muted) return;
         const c = ensureCtx();
         if (!c) return;
         stopDrone();
@@ -1226,12 +1134,10 @@ NHƯ</textarea>
       }
 
       function playCountdownTick(secLeft) {
-        if (STATE.muted) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime;
 
-        // 1. Nhịp tim sub-bass mạnh
         const sub = c.createOscillator();
         const subG = c.createGain();
         sub.type = 'sine';
@@ -1243,7 +1149,6 @@ NHƯ</textarea>
         sub.connect(subG); subG.connect(c.destination);
         sub.start(now); sub.stop(now + 0.36);
 
-        // 2. Tiếng kim đồng hồ sắc nét
         const tick = c.createOscillator();
         const tickG = c.createGain();
         tick.type = 'triangle';
@@ -1254,7 +1159,6 @@ NHƯ</textarea>
         tick.connect(tickG); tickG.connect(c.destination);
         tick.start(now); tick.stop(now + 0.08);
 
-        // 3. Dồn trống tăng kịch tính ở 5 giây cuối
         if (secLeft <= 5 && secLeft >= 1) {
           const hits = secLeft <= 2 ? 4 : 2;
           for (let h = 1; h < hits; h++) {
@@ -1271,7 +1175,6 @@ NHƯ</textarea>
           }
         }
 
-        // 4. Riser cao dần ở 3 giây cuối
         if (secLeft === 3) {
           const riser = c.createOscillator();
           const rG = c.createGain();
@@ -1288,12 +1191,10 @@ NHƯ</textarea>
 
       function playRevealFanfare() {
         stopDrone();
-        if (STATE.muted) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime;
 
-        // Tiếng chiêng/boom bùng nổ
         const boom = c.createOscillator();
         const boomG = c.createGain();
         boom.type = 'sine';
@@ -1304,7 +1205,6 @@ NHƯ</textarea>
         boom.connect(boomG); boomG.connect(c.destination);
         boom.start(now); boom.stop(now + 1.2);
 
-        // Hợp âm kèn đồng/chuông rạng rỡ (C5 - E5 - G5 - C6 - E6)
         const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
         notes.forEach((freq, i) => {
           const t = now + i * 0.08;
@@ -1321,7 +1221,6 @@ NHƯ</textarea>
       }
 
       function playKeyTick(high = false) {
-        if (STATE.muted) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime;
@@ -1336,7 +1235,6 @@ NHƯ</textarea>
       }
 
       function playFireworkPop() {
-        if (STATE.muted) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime;
@@ -1361,19 +1259,32 @@ NHƯ</textarea>
       return { ensureCtx, startCountdownDrone, stopDrone, playCountdownTick, playRevealFanfare, playKeyTick, playFireworkPop };
     })();
 
+    function primeBgMusic() {
+      const audio = document.getElementById('bgMusic');
+      if (!audio) return;
+      try {
+        audio.muted = false;
+        audio.volume = 0;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => { audio.pause(); audio.currentTime = 0; }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
     function fadeInBgMusic() {
       const audio = document.getElementById('bgMusic');
-      if (!audio || STATE.muted) return;
+      if (!audio) return;
+      audio.muted = false;
       audio.volume = 0;
       const p = audio.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
           let v = 0;
           const iv = setInterval(() => {
-            if (STATE.muted) { audio.pause(); clearInterval(iv); return; }
-            v = Math.min(0.65, v + 0.05);
+            v = Math.min(0.7, v + 0.05);
             audio.volume = v;
-            if (v >= 0.65) clearInterval(iv);
+            if (v >= 0.7) clearInterval(iv);
           }, 120);
         }).catch(() => {});
       }
@@ -1386,7 +1297,7 @@ NHƯ</textarea>
     }
 
     /* =====================================================================
-       5. CANVAS HIỆU ỨNG: CÁNH HOA BAY NHẸ, BỤI VÀNG & PHÁO HOA RỰC RỠ
+       4. CANVAS HẠT VÀNG & PHÁO HOA
        ===================================================================== */
     const FX = (() => {
       const canvas = document.getElementById('fxCanvas');
@@ -1394,7 +1305,7 @@ NHƯ</textarea>
       let W = 0, H = 0;
       const ambient = [];
       const bursts = [];
-      let mode = 'ambient'; // 'ambient' | 'countdown' | 'celebrate'
+      let mode = 'ambient';
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1407,13 +1318,13 @@ NHƯ</textarea>
       window.addEventListener('resize', resize);
       resize();
 
-      for (let i = 0; i < 42; i++) {
+      for (let i = 0; i < 40; i++) {
         ambient.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          r: 1.5 + Math.random() * 3.2,
-          vy: -0.25 - Math.random() * 0.55,
-          vx: (Math.random() - 0.5) * 0.45,
+          r: 1.5 + Math.random() * 3.0,
+          vy: -0.25 - Math.random() * 0.52,
+          vx: (Math.random() - 0.5) * 0.42,
           a: 0.25 + Math.random() * 0.55,
           phase: Math.random() * Math.PI * 2,
           isPetal: i % 3 === 0
@@ -1456,7 +1367,6 @@ NHƯ</textarea>
       function loop() {
         ctx.clearRect(0, 0, W, H);
 
-        // Ambient sparkles & golden petals
         for (const p of ambient) {
           p.phase += 0.02;
           p.x += p.vx + Math.sin(p.phase) * 0.35;
@@ -1485,7 +1395,6 @@ NHƯ</textarea>
           ctx.restore();
         }
 
-        // Firework particles
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
           b.x += b.vx;
@@ -1512,13 +1421,15 @@ NHƯ</textarea>
     })();
 
     /* =====================================================================
-       6. CHUYỂN CẢNH 4 SHOT
+       5. ĐIỀU PHỐI 4 SHOT
        ===================================================================== */
     function switchShot(id) {
       STATE.activeShot = id;
       document.querySelectorAll('.shot').forEach(el => {
         el.classList.toggle('active', el.id === id);
       });
+      document.body.classList.toggle('in-intro', id === 'shotIntro');
+      document.body.classList.toggle('in-letter', id === 'shotLetter');
     }
 
     function cancelAllRunning() {
@@ -1534,13 +1445,26 @@ NHƯ</textarea>
       if (vid) { try { vid.pause(); vid.currentTime = 0; } catch (e) {} }
     }
 
-    /* --- BẮT ĐẦU TỪ SHOT 1 -> SHOT 2 (VIDEO INTRO) --- */
+    /* Xác thực tên + phát đồng bộ video CÓ TIẾNG ngay trong sự kiện click (chuẩn iOS/iPadOS Safari) */
     function startShow() {
-      if (!STATE.hasUrlName) {
-        const raw = (document.getElementById('inputRecipientName').value || '').trim();
-        STATE.recipientName = (raw || 'NGUYỄN TRẦN ĐỨC HUY').toUpperCase();
+      if (!STATE.hasValidUrlName) {
+        const raw = document.getElementById('inputRecipientName').value || '';
+        if (!raw.trim()) {
+          showNameError('Vui lòng nhập đầy đủ họ và tên của bạn để tiếp tục!');
+          return;
+        }
+        const matched = findApprovedRecipient(raw);
+        if (!matched) {
+          showNameError('Họ và tên chưa có trong danh sách công bố. Vui lòng kiểm tra lại họ tên đầy đủ có dấu!');
+          return;
+        }
+        clearNameError();
+        STATE.recipientName = matched;
       }
+
+      // Mở khóa âm thanh WebAudio + nhạc nền ngay trong gesture người dùng
       SoundFX.ensureCtx();
+      primeBgMusic();
       cancelAllRunning();
       playShotIntro();
     }
@@ -1554,7 +1478,9 @@ NHƯ</textarea>
       skipBtn.classList.remove('show');
       fb.classList.remove('show');
       vid.style.display = 'block';
-      vid.muted = STATE.muted;
+      vid.muted = false;
+      vid.defaultMuted = false;
+      vid.volume = 1.0;
       vid.currentTime = 0;
 
       let finished = false;
@@ -1590,12 +1516,11 @@ NHƯ</textarea>
       }
     }
 
-    /* --- SHOT 3: ĐẾM NGƯỢC KỊCH TÍNH --- */
     function playShotCountdown() {
       switchShot('shotCountdown');
       FX.setMode('countdown');
 
-      const total = STATE.countdownSec || 10;
+      const total = STATE.countdownSec;
       let left = total;
       const numEl = document.getElementById('cdNumber');
       const arcEl = document.getElementById('cdArc');
@@ -1650,9 +1575,34 @@ NHƯ</textarea>
       }, 180);
     }
 
-    /* --- SHOT 4: THIỆP THƯ CHÚC MỪNG CHẠY TỪNG CHỮ MỘT --- */
+    /* =====================================================================
+       6. CHẠY TỪNG CHỮ MỘT THEO ĐÚNG BỐ CỤC CANVA GỐC
+       ===================================================================== */
     function sleep(ms) {
       return new Promise(r => setTimeout(r, ms));
+    }
+
+    async function typeDualTitle(strokeEl, fillEl, text, speedMs, token) {
+      strokeEl.textContent = '';
+      fillEl.textContent = '';
+      const sNode = document.createTextNode('');
+      const fNode = document.createTextNode('');
+      const caret = document.createElement('span');
+      caret.className = 'typing-caret';
+      strokeEl.appendChild(sNode);
+      fillEl.appendChild(fNode);
+      fillEl.appendChild(caret);
+
+      for (let i = 0; i < text.length; i++) {
+        if (token.aborted) return false;
+        const ch = text[i];
+        sNode.nodeValue += ch;
+        fNode.nodeValue += ch;
+        if (ch !== ' ') SoundFX.playKeyTick(true);
+        await sleep(speedMs);
+      }
+      caret.remove();
+      return true;
     }
 
     async function typeInto(el, text, speedMs, token, highTick = false) {
@@ -1670,8 +1620,8 @@ NHƯ</textarea>
         if (ch !== ' ' && i % 2 === 0) SoundFX.playKeyTick(highTick);
 
         let delay = speedMs;
-        if (ch === ',' || ch === ';') delay = speedMs * 5.5;
-        else if (ch === '.' || ch === '!') delay = speedMs * 10;
+        if (ch === ',' || ch === ';') delay = speedMs * 5.2;
+        else if (ch === '.' || ch === '!') delay = speedMs * 9.5;
         await sleep(delay);
       }
       caret.remove();
@@ -1684,36 +1634,31 @@ NHƯ</textarea>
       FX.setMode('celebrate');
       fadeInBgMusic();
 
-      const txtTitle = document.getElementById('txtTitle');
+      const txtTitleStroke = document.getElementById('txtTitleStroke');
+      const txtTitleFill = document.getElementById('txtTitleFill');
       const txtName = document.getElementById('txtName');
-      const divider = document.getElementById('letterDivider');
       const txtBody = document.getElementById('txtBody');
       const txtWish = document.getElementById('txtWish');
       const portrait = document.getElementById('stagePortrait');
       const goat = document.getElementById('stageGoat');
       const actions = document.getElementById('letterActions');
 
-      txtTitle.textContent = '';
+      txtTitleStroke.textContent = '';
+      txtTitleFill.textContent = '';
       txtName.textContent = '';
       txtBody.textContent = '';
       txtWish.textContent = '';
-      divider.classList.remove('show');
       portrait.classList.remove('in');
       goat.classList.remove('in');
       actions.classList.remove('show');
 
-      // Tự điều chỉnh cỡ chữ tên nếu tên quá dài
-      const nameStr = STATE.recipientName || 'NGUYỄN TRẦN ĐỨC HUY';
-      txtName.style.fontSize = nameStr.length > 26 ? '34px' : (nameStr.length > 20 ? '38px' : '42px');
-
+      const nameStr = STATE.recipientName || APPROVED_RECIPIENTS[0];
       const token = { aborted: false };
       STATE.typingAbort = token;
 
-      // Hiện chân dung & chú dê mượt mà
       setTimeout(() => { if (!token.aborted) portrait.classList.add('in'); }, 220);
       setTimeout(() => { if (!token.aborted) goat.classList.add('in'); }, 450);
 
-      // Bắn 2 chùm pháo hoa mở màn
       setTimeout(() => {
         if (!token.aborted) {
           FX.spawnFirework(window.innerWidth * 0.18, window.innerHeight * 0.24, 42);
@@ -1721,54 +1666,72 @@ NHƯ</textarea>
         }
       }, 360);
 
-      await sleep(620);
+      await sleep(600);
       if (token.aborted) return;
 
-      // 1. Gõ "THƯ CHÚC MỪNG"
-      if (!await typeInto(txtTitle, LETTER_CONTENT.title, 48, token, true)) return;
-      await sleep(260);
+      // 1. Gõ "THƯ CHÚC MỪNG" (có viền ngoài #FDF7D2 cỡ 40)
+      if (!await typeDualTitle(txtTitleStroke, txtTitleFill, LETTER_CONTENT.title, 48, token)) return;
+      await sleep(240);
 
-      // 2. Gõ "[HỌ VÀ TÊN]"
-      if (!await typeInto(txtName, nameStr, 50, token, true)) return;
-      divider.classList.add('show');
+      // 2. Gõ Họ và tên đúng Title Case chuẩn Canva
+      if (!await typeInto(txtName, nameStr, 52, token, true)) return;
       FX.spawnFirework(window.innerWidth * 0.42, window.innerHeight * 0.20, 36);
-      await sleep(340);
+      await sleep(320);
 
-      // 3. Gõ nội dung chính
-      if (!await typeInto(txtBody, LETTER_CONTENT.body, 25, token, false)) return;
+      // 3. Gõ nội dung chính (SVN-Cookies, căn đều justify)
+      if (!await typeInto(txtBody, LETTER_CONTENT.body, 24, token, false)) return;
       await sleep(280);
 
-      // 4. Gõ câu chúc kết
-      if (!await typeInto(txtWish, LETTER_CONTENT.wish, 28, token, true)) return;
+      // 4. Gõ câu chúc kết (SVN-Cookie, chữ viết tay 1 dòng)
+      if (!await typeInto(txtWish, LETTER_CONTENT.wish, 26, token, true)) return;
 
-      // Màn pháo hoa kết rực rỡ + hiện thanh lưu ảnh / xem lại
       FX.launchCelebrationSalvo();
       actions.classList.add('show');
     }
 
     /* =====================================================================
-       7. XUẤT ẢNH KỶ NIỆM 1920x1080 PNG TRỰC TIẾP TỪ CANVAS
+       7. LƯU ẢNH KỶ NIỆM 1920x1080 PNG (CHUẨN BỐ CỤC CANVA + VIỀN #FDF7D2)
        ===================================================================== */
-    function wrapLinesCanvas(ctx, text, maxWidth) {
+    function drawJustifiedParagraph(ctx, text, x, startY, maxWidth, lineHeight) {
       const words = text.split(' ');
       const lines = [];
-      let line = '';
+      let line = [];
       for (const w of words) {
-        const test = line ? (line + ' ' + w) : w;
-        if (ctx.measureText(test).width > maxWidth && line) {
+        const test = [...line, w].join(' ');
+        if (ctx.measureText(test).width > maxWidth && line.length) {
           lines.push(line);
-          line = w;
+          line = [w];
         } else {
-          line = test;
+          line.push(w);
         }
       }
-      if (line) lines.push(line);
-      return lines;
+      if (line.length) lines.push(line);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      lines.forEach((ws, idx) => {
+        const y = startY + idx * lineHeight;
+        const isLast = idx === lines.length - 1;
+        if (isLast || ws.length <= 1) {
+          ctx.fillText(ws.join(' '), x, y);
+        } else {
+          const totalWordsW = ws.reduce((sum, w) => sum + ctx.measureText(w).width, 0);
+          const gap = (maxWidth - totalWordsW) / (ws.length - 1);
+          let curX = x;
+          for (const w of ws) {
+            ctx.fillText(w, curX, y);
+            curX += ctx.measureText(w).width + gap;
+          }
+        }
+      });
     }
 
     async function downloadCardPng() {
       try {
         showToast('Đang xuất ảnh 1920×1080...');
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
         const c = document.createElement('canvas');
         c.width = 1920;
         c.height = 1080;
@@ -1780,94 +1743,85 @@ NHƯ</textarea>
 
         ctx.drawImage(bg, 0, 0, 1920, 1080);
 
-        // Vẽ chữ y hệt bố cục trong khung
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const cx = 236 + 1045 / 2;
+        const cx = 208 + 1101 / 2;
 
-        // 1. THƯ CHÚC MỪNG (linear top-to-bottom #FFDE59 -> #FF914D)
+        // 1. THƯ CHÚC MỪNG — Viền ngoài #FDF7D2 cỡ 40 + Gradient trên-dưới #FFDE59 -> #FF914D
         ctx.save();
-        ctx.shadowColor = 'rgba(72, 0, 0, 0.58)';
-        ctx.shadowBlur = 10;
-        ctx.shadowOffsetY = 4;
-        ctx.font = '800 62px "UTM Kabel KT", "Paytone One", "Baloo 2", sans-serif';
-        const gTitle = ctx.createLinearGradient(0, 260, 0, 330);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.font = '800 76px "UTM Kabel KT", "Paytone One", "Baloo 2", sans-serif';
+        ctx.lineJoin = 'round';
+        ctx.miterLimit = 2;
+        ctx.lineWidth = 7.5;
+        ctx.strokeStyle = '#FDF7D2';
+        ctx.shadowColor = 'rgba(72, 0, 0, 0.45)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 3;
+        ctx.strokeText(LETTER_CONTENT.title, cx, 266);
+
+        ctx.shadowColor = 'transparent';
+        const gTitle = ctx.createLinearGradient(0, 266, 0, 348);
         gTitle.addColorStop(0, '#FFDE59');
         gTitle.addColorStop(1, '#FF914D');
         ctx.fillStyle = gTitle;
-        ctx.fillText(LETTER_CONTENT.title, cx, 300);
+        ctx.fillText(LETTER_CONTENT.title, cx, 266);
         ctx.restore();
 
-        // 2. HỌ VÀ TÊN (radial center -> out #FFF9DB -> #FFE591)
-        const nameStr = STATE.recipientName || 'NGUYỄN TRẦN ĐỨC HUY';
-        const nameSize = nameStr.length > 26 ? 34 : (nameStr.length > 20 ? 38 : 42);
+        // 2. HỌ VÀ TÊN (UTM Aristote, Title Case, loang trung tâm #FFF9DB -> #FFE591)
+        const nameStr = STATE.recipientName || APPROVED_RECIPIENTS[0];
         ctx.save();
-        ctx.shadowColor = 'rgba(68, 0, 0, 0.6)';
-        ctx.shadowBlur = 8;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.shadowColor = 'rgba(68, 0, 0, 0.55)';
+        ctx.shadowBlur = 7;
         ctx.shadowOffsetY = 3;
-        ctx.font = `800 ${nameSize}px "UTM Aristote", "Be Vietnam Pro", sans-serif`;
-        const gName = ctx.createRadialGradient(cx, 372, 20, cx, 372, 340);
+        ctx.font = '400 50px "UTM Aristote", "Charm", "Dancing Script", cursive';
+        const gName = ctx.createRadialGradient(cx, 392, 16, cx, 392, 320);
         gName.addColorStop(0, '#FFF9DB');
         gName.addColorStop(1, '#FFE591');
         ctx.fillStyle = gName;
-        ctx.fillText(nameStr, cx, 372);
+        ctx.fillText(nameStr, cx, 368);
         ctx.restore();
 
-        // Divider
-        const gDiv = ctx.createLinearGradient(cx - 210, 0, cx + 210, 0);
-        gDiv.addColorStop(0, 'rgba(255,229,145,0)');
-        gDiv.addColorStop(0.5, 'rgba(255,249,219,0.85)');
-        gDiv.addColorStop(1, 'rgba(255,229,145,0)');
-        ctx.fillStyle = gDiv;
-        ctx.fillRect(cx - 210, 408, 420, 2);
-
-        // 3. Nội dung chính
+        // 3. Nội dung chính (SVN-Cookies, căn đều justify)
         ctx.save();
-        ctx.shadowColor = 'rgba(68, 0, 0, 0.58)';
-        ctx.shadowBlur = 6;
+        ctx.shadowColor = 'rgba(68, 0, 0, 0.52)';
+        ctx.shadowBlur = 5;
         ctx.shadowOffsetY = 2;
-        ctx.font = '600 27px "SVN-Cookies", "SVN-Cookie", "Baloo 2", "Quicksand", sans-serif';
-        const gBody = ctx.createRadialGradient(cx, 520, 30, cx, 520, 460);
+        ctx.font = '600 28.5px "SVN-Cookies", "Baloo 2", sans-serif';
+        const gBody = ctx.createRadialGradient(cx, 540, 30, cx, 540, 480);
         gBody.addColorStop(0, '#FFF9DB');
         gBody.addColorStop(1, '#FFE591');
         ctx.fillStyle = gBody;
-        const bodyLines = wrapLinesCanvas(ctx, LETTER_CONTENT.body, 950);
-        let y = 450;
-        for (const ln of bodyLines) {
-          ctx.fillText(ln, cx, y);
-          y += 41;
-        }
+        drawJustifiedParagraph(ctx, LETTER_CONTENT.body, 252, 444, 1010, 41.5);
         ctx.restore();
 
-        // 4. Câu chúc kết
+        // 4. Câu chúc cuối (SVN-Cookie, chữ viết tay 1 dòng)
         ctx.save();
-        ctx.shadowColor = 'rgba(68, 0, 0, 0.62)';
-        ctx.shadowBlur = 6;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.shadowColor = 'rgba(68, 0, 0, 0.56)';
+        ctx.shadowBlur = 5;
         ctx.shadowOffsetY = 2;
-        ctx.font = '700 28px "SVN-Cookie", "SVN-Cookies", "Baloo 2", "Quicksand", sans-serif';
-        const gWish = ctx.createRadialGradient(cx, y + 26, 20, cx, y + 26, 430);
+        ctx.font = '400 32.5px "SVN-Cookie", "Charm", "Dancing Script", cursive';
+        const gWish = ctx.createRadialGradient(818, 698, 20, 818, 698, 430);
         gWish.addColorStop(0, '#FFF9DB');
         gWish.addColorStop(1, '#FFE591');
         ctx.fillStyle = gWish;
-        const wishLines = wrapLinesCanvas(ctx, LETTER_CONTENT.wish, 920);
-        let wy = y + 18;
-        for (const ln of wishLines) {
-          ctx.fillText(ln, cx, wy);
-          wy += 40;
-        }
+        ctx.fillText(LETTER_CONTENT.wish, 376, 682, 886);
         ctx.restore();
 
-        // Portrait + XTN 2027
+        // Chân dung + cụm XTN 2027
         if (port && port.naturalWidth) {
-          const ph = 865;
+          const ph = 870;
           const pw = Math.round(port.naturalWidth * (ph / port.naturalHeight));
-          ctx.drawImage(port, 1920 - pw - 22, 1080 - ph - 12, pw, ph);
+          ctx.drawImage(port, 1920 - pw - 42, 1080 - ph, pw, ph);
         }
-        // Goat mascot
+        // Linh vật dê
         if (goat && goat.naturalWidth) {
-          const gh = 395;
+          const gh = 432;
           const gw = Math.round(goat.naturalWidth * (gh / goat.naturalHeight));
-          ctx.drawImage(goat, 38, 1080 - gh - 22, gw, gh);
+          ctx.drawImage(goat, 14, 1080 - gh - 24, gw, gh);
         }
 
         const safeName = nameStr.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_');
@@ -1875,17 +1829,19 @@ NHƯ</textarea>
         link.download = `Thu_Chuc_Mung_${safeName || 'XTN2027'}.png`;
         link.href = c.toDataURL('image/png');
         link.click();
-        showToast('✅ Đã lưu ảnh Thư Chúc Mừng!');
+        showToast('✅ Đã lưu ảnh PNG!');
       } catch (err) {
-        showToast('Hãy mở qua link Vercel/GitHub để tải ảnh PNG trực tiếp!');
+        showToast('Hãy mở qua link Vercel/GitHub để lưu ảnh PNG!');
       }
     }
 
     /* =====================================================================
-       8. SỰ KIỆN NÚT BẤM & BẢNG CÀI ĐẶT BTC
+       8. SỰ KIỆN TƯƠNG TÁC
        ===================================================================== */
     document.getElementById('btnStartShow').addEventListener('click', startShow);
-    document.getElementById('inputRecipientName').addEventListener('keydown', (e) => {
+    const nameInputEl = document.getElementById('inputRecipientName');
+    nameInputEl.addEventListener('input', clearNameError);
+    nameInputEl.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') startShow();
     });
     document.getElementById('btnReplay').addEventListener('click', () => {
@@ -1893,120 +1849,6 @@ NHƯ</textarea>
       playShotIntro();
     });
     document.getElementById('btnDownloadCard').addEventListener('click', downloadCardPng);
-
-    document.getElementById('btnMute').addEventListener('click', () => {
-      STATE.muted = !STATE.muted;
-      document.getElementById('btnMute').textContent = STATE.muted ? '🔇' : '🔊';
-      const vid = document.getElementById('introVideo');
-      const mus = document.getElementById('bgMusic');
-      if (vid) vid.muted = STATE.muted;
-      if (mus) {
-        if (STATE.muted) mus.pause();
-        else if (STATE.activeShot === 'shotLetter') mus.play().catch(() => {});
-      }
-      if (STATE.muted) SoundFX.stopDrone();
-    });
-
-    // Settings Modal
-    const modal = document.getElementById('settingsModal');
-    document.getElementById('btnSettings').addEventListener('click', () => {
-      modal.classList.add('open');
-      renderGeneratedLinks();
-    });
-    document.getElementById('btnCloseSettings').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-
-    document.getElementById('cfgSeconds').addEventListener('change', (e) => {
-      STATE.countdownSec = parseInt(e.target.value, 10) || 10;
-      showToast(`Đã chỉnh đếm ngược ${STATE.countdownSec} giây`);
-    });
-
-    document.getElementById('cfgVideoFile').addEventListener('change', (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      document.getElementById('introVideo').src = URL.createObjectURL(f);
-      showToast(`✅ Đã nạp video: ${f.name}`);
-    });
-
-    document.getElementById('cfgMusicFile').addEventListener('change', (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      document.getElementById('bgMusic').src = URL.createObjectURL(f);
-      STATE.customMusicLoaded = true;
-      showToast(`🎵 Đã nạp nhạc nền: ${f.name}`);
-    });
-
-    document.getElementById('cfgFontFiles').addEventListener('change', async (e) => {
-      const files = [...(e.target.files || [])];
-      if (!files.length) return;
-      let loaded = 0;
-      for (const f of files) {
-        const lower = f.name.toLowerCase();
-        let fam = '';
-        if (lower.includes('kabel')) fam = 'UTM Kabel KT';
-        else if (lower.includes('aristote')) fam = 'UTM Aristote';
-        else if (lower.includes('cookie')) fam = 'SVN-Cookies';
-        if (!fam) continue;
-        try {
-          const buf = await f.arrayBuffer();
-          const ff = new FontFace(fam, buf);
-          await ff.load();
-          document.fonts.add(ff);
-          if (fam === 'SVN-Cookies') {
-            const ff2 = new FontFace('SVN-Cookie', buf);
-            await ff2.load();
-            document.fonts.add(ff2);
-          }
-          loaded++;
-        } catch (err) {}
-      }
-      showToast(loaded ? `✅ Đã nạp ${loaded} font chữ thành công!` : 'Đặt tên file có chứa chữ kabel / aristote / cookie nhé!');
-    });
-
-    function buildPersonalUrl(name) {
-      const base = window.location.href.split('?')[0];
-      return `${base}?ten=${encodeURIComponent(name.trim())}`;
-    }
-
-    function renderGeneratedLinks() {
-      const wrap = document.getElementById('generatedLinks');
-      const lines = (document.getElementById('cfgNameList').value || '')
-        .split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      wrap.innerHTML = '';
-      lines.forEach(name => {
-        const url = buildPersonalUrl(name);
-        const row = document.createElement('div');
-        row.className = 'link-row';
-        row.innerHTML = `
-          <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-            <b>${name.replace(/</g,'&lt;')}</b>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="mini-btn btn-test-name">▶ Xem thử</button>
-            <button class="mini-btn btn-copy-link">📋 Copy link</button>
-          </div>
-        `;
-        row.querySelector('.btn-test-name').onclick = () => {
-          STATE.recipientName = name.toUpperCase();
-          STATE.hasUrlName = true;
-          document.getElementById('nameEntryWrap').classList.add('hidden');
-          modal.classList.remove('open');
-          startShow();
-        };
-        row.querySelector('.btn-copy-link').onclick = () => {
-          navigator.clipboard?.writeText(url).then(() => showToast(`📋 Đã copy link của ${name}!`)).catch(() => showToast(url));
-        };
-        wrap.appendChild(row);
-      });
-    }
-
-    document.getElementById('btnGenLinks').addEventListener('click', renderGeneratedLinks);
-    document.getElementById('btnCopyAllLinks').addEventListener('click', () => {
-      const lines = (document.getElementById('cfgNameList').value || '')
-        .split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      const out = lines.map(n => `${n}: ${buildPersonalUrl(n)}`).join('\n');
-      navigator.clipboard?.writeText(out).then(() => showToast(`📋 Đã copy ${lines.length} link cá nhân!`)).catch(() => {});
-    });
 
     initFromUrl();
   </script>
