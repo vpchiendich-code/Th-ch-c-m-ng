@@ -677,12 +677,12 @@
       color: transparent;
     }
 
-    /* 2.4. CÂU CHÚC CUỐI: SVN-Cookie — THU NHỎ ~2 CỠ + TỰ CO NẾU TRÀN, NẰM GỌN TRONG KHUNG */
+    /* 2.4. CÂU CHÚC CUỐI: SVN-Cookie — DỜI SANG PHẢI TRÁNH ĐỤNG LINH VẬT DÊ */
     .canva-wish-box {
       position: absolute;
-      left: calc(var(--u) * 356);
-      top: calc(var(--u) * 684);
-      width: calc(var(--u) * 906);
+      left: calc(var(--u) * 442);
+      top: calc(var(--u) * 678);
+      width: calc(var(--u) * 820);
       z-index: 10;
       text-align: center;
       overflow: visible;
@@ -692,7 +692,7 @@
       display: inline-block;
       max-width: 100%;
       font-family: 'SVN-Cookie', 'Charm', 'Dancing Script', cursive;
-      font-size: calc(var(--u) * 27.5);
+      font-size: calc(var(--u) * 26.5);
       font-weight: 400;
       line-height: 1.25;
       white-space: nowrap;
@@ -740,12 +740,12 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Lớp 4: Linh vật dê MỚI góc dưới trái (đã có sẵn bóng đỏ mềm tự nhiên trong file PNG) */
+    /* Lớp 4: Linh vật dê góc dưới trái (thu nhỏ gọn để không đụng dòng chúc cuối) */
     .stage-goat {
       position: absolute;
-      left: calc(var(--u) * 8);
-      bottom: calc(var(--u) * 16);
-      height: calc(var(--u) * 448);
+      left: calc(var(--u) * 12);
+      bottom: calc(var(--u) * 14);
+      height: calc(var(--u) * 376);
       width: auto;
       z-index: 15;
       pointer-events: none;
@@ -831,6 +831,65 @@
     .toast-bar.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       MODAL LƯU ẢNH PNG (HỖ TRỢ TẢI & LƯU VÀO ẢNH 100% TRÊN IPAD / IPHONE)
+       ===================================================================== */
+    .png-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(18, 1, 3, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .png-modal-backdrop.open {
+      display: flex;
+    }
+    .png-modal-card {
+      width: 100%;
+      max-width: 680px;
+      background: linear-gradient(160deg, rgba(112, 8, 14, 0.96) 0%, rgba(46, 3, 7, 0.98) 100%);
+      border: 1.5px solid rgba(255, 229, 145, 0.45);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+    }
+    .png-modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFDE59;
+      margin-bottom: 12px;
+    }
+    .png-modal-preview {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 229, 145, 0.35);
+      margin-bottom: 12px;
+      -webkit-touch-callout: default;
+      user-select: auto;
+    }
+    .png-modal-hint {
+      font-size: 12.5px;
+      color: rgba(255, 249, 219, 0.82);
+      margin-bottom: 14px;
+    }
+    .png-modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    a.pill-btn {
+      text-decoration: none;
     }
   </style>
 </head>
@@ -949,6 +1008,20 @@
       <button id="btnDownloadCard" class="pill-btn primary" type="button">📸 Lưu ảnh (PNG)</button>
     </div>
   </section>
+
+  <!-- Modal lưu ảnh PNG cho iPad / iPhone / Mobile -->
+  <div id="pngSaveModal" class="png-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="png-modal-card">
+      <div class="png-modal-title">📸 Ảnh Thư Chúc Mừng (1920×1080 PNG)</div>
+      <img id="pngPreviewImg" class="png-modal-preview" alt="Xem trước Thư Chúc Mừng" />
+      <div class="png-modal-hint">Bấm nút bên dưới để tải tệp, hoặc <b>nhấn giữ trực tiếp vào ảnh</b> rồi chọn <b>Lưu vào Ảnh</b>.</div>
+      <div class="png-modal-actions">
+        <button id="btnNativeSharePng" class="pill-btn primary" type="button" style="display:none;">📤 Lưu vào Ảnh / Chia sẻ</button>
+        <a id="pngDirectDownload" class="pill-btn primary" href="#" download="Thu_Chuc_Mung_XTN2027.png">⬇️ Tải tệp PNG</a>
+        <button id="btnClosePngModal" class="pill-btn" type="button">✕ Đóng</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">Developed by Le Thanh Hai</footer>
 
@@ -1873,12 +1946,59 @@
       });
     }
 
-    async function downloadCardPng() {
+    let LAST_PNG_BLOB_URL = null;
+    let LAST_PNG_FILE = null;
+
+    function isIOSorIPadOS() {
+      const ua = navigator.userAgent || '';
+      return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function dataUrlToBlob(dataUrl) {
+      const parts = dataUrl.split(',');
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/png';
+      const bin = atob(parts[1]);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    }
+
+    function openPngSaveModal(blobUrl, fileName, pngFile) {
+      const modal = document.getElementById('pngSaveModal');
+      const img = document.getElementById('pngPreviewImg');
+      const dl = document.getElementById('pngDirectDownload');
+      const shareBtn = document.getElementById('btnNativeSharePng');
+
+      img.src = blobUrl;
+      dl.href = blobUrl;
+      dl.download = fileName;
+
+      const canShareFile = !!(pngFile && navigator.canShare && navigator.canShare({ files: [pngFile] }));
+      shareBtn.style.display = canShareFile ? 'inline-flex' : 'none';
+      dl.classList.toggle('primary', !canShareFile);
+      modal.classList.add('open');
+    }
+
+    function closePngSaveModal() {
+      document.getElementById('pngSaveModal').classList.remove('open');
+    }
+
+    function triggerBlobDownload(blobUrl, fileName) {
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = 'noopener';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        try { document.body.removeChild(link); } catch (e) {}
+      }, 1500);
+    }
+
+    function downloadCardPng() {
       try {
         showToast('Đang xuất ảnh 1920×1080...');
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
         const c = document.createElement('canvas');
         c.width = 1920;
         c.height = 1080;
@@ -1888,7 +2008,12 @@
         const port = document.getElementById('stagePortrait');
         const goat = document.getElementById('stageGoat');
 
-        ctx.drawImage(bg, 0, 0, 1920, 1080);
+        if (bg && bg.complete && bg.naturalWidth) {
+          ctx.drawImage(bg, 0, 0, 1920, 1080);
+        } else {
+          ctx.fillStyle = '#9f0b11';
+          ctx.fillRect(0, 0, 1920, 1080);
+        }
 
         const cx = 208 + 1101 / 2;
 
@@ -1943,43 +2068,74 @@
         drawJustifiedParagraph(ctx, LETTER_CONTENT.body, 252, 444, 1010, 41.5);
         ctx.restore();
 
-        // 4. Câu chúc cuối (SVN-Cookie, thu nhỏ ~2 cỡ, căn giữa gọn trong khung)
+        // 4. Câu chúc cuối (SVN-Cookie, dời sang phải tránh đụng linh vật dê)
         ctx.save();
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.shadowColor = 'rgba(68, 0, 0, 0.56)';
         ctx.shadowBlur = 5;
         ctx.shadowOffsetY = 2;
-        ctx.font = '400 27.5px "SVN-Cookie", "Charm", "Dancing Script", cursive';
-        const wishCx = 356 + 906 / 2;
-        const gWish = ctx.createRadialGradient(wishCx, 698, 20, wishCx, 698, 430);
+        ctx.font = '400 26.5px "SVN-Cookie", "Charm", "Dancing Script", cursive';
+        const wishCx = 442 + 820 / 2;
+        const gWish = ctx.createRadialGradient(wishCx, 694, 20, wishCx, 694, 410);
         gWish.addColorStop(0, '#FFF9DB');
         gWish.addColorStop(1, '#FFE591');
         ctx.fillStyle = gWish;
-        ctx.fillText(LETTER_CONTENT.wish, wishCx, 684, 900);
+        ctx.fillText(LETTER_CONTENT.wish, wishCx, 678, 816);
         ctx.restore();
 
         // Chân dung + cụm XTN 2027
-        if (port && port.naturalWidth) {
+        if (port && port.complete && port.naturalWidth) {
           const ph = 870;
           const pw = Math.round(port.naturalWidth * (ph / port.naturalHeight));
           ctx.drawImage(port, 1920 - pw - 42, 1080 - ph, pw, ph);
         }
-        // Linh vật dê MỚI
-        if (goat && goat.naturalWidth) {
-          const gh = 448;
+        // Linh vật dê (nhỏ gọn, không đụng chữ)
+        if (goat && goat.complete && goat.naturalWidth) {
+          const gh = 376;
           const gw = Math.round(goat.naturalWidth * (gh / goat.naturalHeight));
-          ctx.drawImage(goat, 8, 1080 - gh - 16, gw, gh);
+          ctx.drawImage(goat, 12, 1080 - gh - 14, gw, gh);
         }
 
         const safeName = nameStr.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_');
-        const link = document.createElement('a');
-        link.download = `Thu_Chuc_Mung_${safeName || 'XTN2027'}.png`;
-        link.href = c.toDataURL('image/png');
-        link.click();
-        showToast('✅ Đã lưu ảnh PNG!');
+        const fileName = `Thu_Chuc_Mung_${safeName || 'XTN2027'}.png`;
+
+        const handleBlob = (blob) => {
+          if (!blob) {
+            showToast('Không tạo được tệp PNG, vui lòng thử lại!');
+            return;
+          }
+          if (LAST_PNG_BLOB_URL) {
+            try { URL.revokeObjectURL(LAST_PNG_BLOB_URL); } catch (e) {}
+          }
+          LAST_PNG_BLOB_URL = URL.createObjectURL(blob);
+          try {
+            LAST_PNG_FILE = new File([blob], fileName, { type: 'image/png' });
+          } catch (e) {
+            LAST_PNG_FILE = null;
+          }
+
+          if (isIOSorIPadOS()) {
+            // Trên iPad / iPhone Safari: mở hộp xem trước để lưu trực tiếp vào Ảnh hoặc tải tệp mượt mà
+            openPngSaveModal(LAST_PNG_BLOB_URL, fileName, LAST_PNG_FILE);
+            showToast('✅ Ảnh đã sẵn sàng để lưu!');
+          } else {
+            triggerBlobDownload(LAST_PNG_BLOB_URL, fileName);
+            showToast('✅ Đã tải ảnh PNG!');
+          }
+        };
+
+        if (c.toBlob) {
+          c.toBlob((blob) => {
+            if (blob) handleBlob(blob);
+            else handleBlob(dataUrlToBlob(c.toDataURL('image/png')));
+          }, 'image/png');
+        } else {
+          handleBlob(dataUrlToBlob(c.toDataURL('image/png')));
+        }
       } catch (err) {
-        showToast('Hãy mở qua link Vercel/GitHub để lưu ảnh PNG!');
+        console.error('PNG export error:', err);
+        showToast('Không thể xuất PNG trên trình duyệt này, hãy thử mở bằng Safari/Chrome!');
       }
     }
 
@@ -1998,6 +2154,19 @@
       playShotIntro();
     });
     document.getElementById('btnDownloadCard').addEventListener('click', downloadCardPng);
+    document.getElementById('btnClosePngModal').addEventListener('click', closePngSaveModal);
+    document.getElementById('pngSaveModal').addEventListener('click', (e) => {
+      if (e.target.id === 'pngSaveModal') closePngSaveModal();
+    });
+    document.getElementById('btnNativeSharePng').addEventListener('click', async () => {
+      if (!LAST_PNG_FILE || !navigator.share) return;
+      try {
+        await navigator.share({
+          files: [LAST_PNG_FILE],
+          title: 'Thư Chúc Mừng — Xuân Tình Nguyện 2027'
+        });
+      } catch (e) {}
+    });
 
     initFromUrl();
   </script>
